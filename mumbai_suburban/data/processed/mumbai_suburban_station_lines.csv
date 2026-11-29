@@ -1,0 +1,214 @@
+line,corridor_branch,station_sequence,station_id,station_code,station_name,railway_zone,latitude,longitude,distance_from_prev_km,is_interchange,is_terminus
+Western,Churchgate - Dahanu Road,1,MSR001,CCG,Churchgate,Western,18.935480,72.827174,0.000,False,True
+Western,Churchgate - Dahanu Road,2,MSR002,MEL,Marine Lines,Western,18.945764,72.823719,1.200,False,False
+Western,Churchgate - Dahanu Road,3,MSR003,CYR,Charni Road,Western,18.951844,72.818240,0.888,False,False
+Western,Churchgate - Dahanu Road,4,MSR004,GTR,Grant Road,Western,18.963355,72.815826,1.305,False,False
+Western,Churchgate - Dahanu Road,5,MSR005,MMCT,Mumbai Central,Western,18.969586,72.819315,0.784,False,False
+Western,Churchgate - Dahanu Road,6,MSR006,MX,Mahalaxmi,Western,18.982520,72.824220,1.528,False,False
+Western,Churchgate - Dahanu Road,7,MSR007,PL,Lower Parel,Western,18.995680,72.830276,1.596,False,False
+Western,Churchgate - Dahanu Road,8,MSR008,PBHD,Prabhadevi,Western,19.007472,72.835897,1.438,True,False
+Western,Churchgate - Dahanu Road,9,MSR009,DDR,Dadar (Western),Western,19.019227,72.842848,1.497,True,False
+Western,Churchgate - Dahanu Road,10,MSR010,MRU,Matunga Road,Western,19.027815,72.846681,1.036,False,False
+Western,Churchgate - Dahanu Road,11,MSR011,MM,Mahim Junction,Western,19.040663,72.846604,1.429,True,False
+Western,Churchgate - Dahanu Road,12,MSR012,BA,Bandra,Western,19.054979,72.840220,1.728,True,False
+Western,Churchgate - Dahanu Road,13,MSR013,KHAR,Khar Road,Western,19.068241,72.840041,1.475,True,False
+Western,Churchgate - Dahanu Road,14,MSR014,STC,Santacruz,Western,19.081522,72.841757,1.488,True,False
+Western,Churchgate - Dahanu Road,15,MSR015,VLP,Vile Parle,Western,19.099910,72.844004,2.058,True,False
+Western,Churchgate - Dahanu Road,16,MSR016,ADH,Andheri,Western,19.119698,72.846420,2.215,True,False
+Western,Churchgate - Dahanu Road,17,MSR017,JOS,Jogeshwari,Western,19.141154,72.849421,2.407,True,False
+Western,Churchgate - Dahanu Road,18,MSR018,RMAR,Ram Mandir,Western,19.151023,72.850147,1.100,True,False
+Western,Churchgate - Dahanu Road,19,MSR019,GMN,Goregaon,Western,19.164869,72.849549,1.541,True,False
+Western,Churchgate - Dahanu Road,20,MSR020,MDD,Malad,Western,19.186719,72.848588,2.432,False,False
+Western,Churchgate - Dahanu Road,21,MSR021,KILE,Kandivli,Western,19.204114,72.851738,1.962,False,False
+Western,Churchgate - Dahanu Road,22,MSR022,BVI,Borivali,Western,19.229068,72.857363,2.837,False,False
+Western,Churchgate - Dahanu Road,23,MSR023,DIC,Dahisar,Western,19.249357,72.859630,2.269,False,False
+Western,Churchgate - Dahanu Road,24,MSR024,MIRA,Mira Road,Western,19.281697,72.856068,3.615,False,False
+Western,Churchgate - Dahanu Road,25,MSR025,BYR,Bhayandar,Western,19.310185,72.852699,3.187,False,False
+Western,Churchgate - Dahanu Road,26,MSR026,NIG,Naigaon,Western,19.351093,72.846523,4.595,False,False
+Western,Churchgate - Dahanu Road,27,MSR027,BSR,Vasai Road,Western,19.382668,72.832025,3.826,True,False
+Western,Churchgate - Dahanu Road,28,MSR028,NSP,Nallasopara,Western,19.417900,72.818569,4.164,False,False
+Western,Churchgate - Dahanu Road,29,MSR029,VR,Virar,Western,19.455306,72.811816,4.219,False,False
+Western,Churchgate - Dahanu Road,30,MSR030,VTN,Vaitarna,Western,19.518652,72.849977,8.100,False,False
+Western,Churchgate - Dahanu Road,31,MSR031,SAH,Saphale,Western,19.577132,72.821881,7.138,False,False
+Western,Churchgate - Dahanu Road,32,MSR032,KLV,Kelve Road,Western,19.624053,72.791175,6.129,False,False
+Western,Churchgate - Dahanu Road,33,MSR033,PLG,Palghar,Western,19.697888,72.771889,8.455,False,False
+Western,Churchgate - Dahanu Road,34,MSR034,UOI,Umroli,Western,19.755761,72.760451,6.546,False,False
+Western,Churchgate - Dahanu Road,35,MSR035,BOR,Boisar,Western,19.798486,72.761452,4.752,False,False
+Western,Churchgate - Dahanu Road,36,MSR036,VGN,Vangaon,Western,19.882991,72.763166,9.398,False,False
+Western,Churchgate - Dahanu Road,37,MSR037,DRD,Dahanu Road,Western,19.991524,72.743408,12.244,False,True
+Central,CSMT - Kasara,1,MSR038,CSMT,Chhatrapati Shivaji Maharaj Terminus,Central,18.940493,72.835786,0.000,True,True
+Central,CSMT - Kasara,2,MSR039,MSD,Masjid,Central,18.952295,72.838177,1.336,True,False
+Central,CSMT - Kasara,3,MSR040,SNRD,Sandhurst Road,Central,18.960924,72.839372,0.968,True,False
+Central,CSMT - Kasara,4,MSR041,BY,Byculla,Central,18.976622,72.832794,1.878,False,False
+Central,CSMT - Kasara,5,MSR042,CHG,Chinchpokli,Central,18.987198,72.832672,1.176,False,False
+Central,CSMT - Kasara,6,MSR043,CRD,Currey Road,Central,18.993749,72.832856,0.729,False,False
+Central,CSMT - Kasara,7,MSR044,PR,Parel,Central,19.009482,72.837661,1.821,True,False
+Central,CSMT - Kasara,8,MSR045,DR,Dadar (Central),Central,19.017376,72.843026,1.043,True,False
+Central,CSMT - Kasara,9,MSR046,MTN,Matunga,Central,19.027436,72.850147,1.346,False,False
+Central,CSMT - Kasara,10,MSR047,SION,Sion,Central,19.046521,72.863283,2.532,False,False
+Central,CSMT - Kasara,11,MSR048,CLA,Kurla,Central,19.065280,72.879380,2.686,True,False
+Central,CSMT - Kasara,12,MSR049,VVH,Vidyavihar,Central,19.079542,72.897117,2.447,False,False
+Central,CSMT - Kasara,13,MSR050,GC,Ghatkopar,Central,19.085693,72.908367,1.366,False,False
+Central,CSMT - Kasara,14,MSR051,VK,Vikhroli,Central,19.111480,72.928021,3.534,False,False
+Central,CSMT - Kasara,15,MSR052,KJMG,Kanjurmarg,Central,19.128653,72.928039,1.910,False,False
+Central,CSMT - Kasara,16,MSR053,BND,Bhandup,Central,19.142757,72.937654,1.865,False,False
+Central,CSMT - Kasara,17,MSR054,NHU,Nahur,Central,19.154640,72.946652,1.625,False,False
+Central,CSMT - Kasara,18,MSR055,MLND,Mulund,Central,19.172137,72.956697,2.213,False,False
+Central,CSMT - Kasara,19,MSR056,TNA,Thane,Central,19.186483,72.975766,2.560,True,False
+Central,CSMT - Kasara,20,MSR057,KLVA,Kalwa,Central,19.195224,72.996333,2.368,False,False
+Central,CSMT - Kasara,21,MSR058,MBQ,Mumbra,Central,19.189943,73.023075,2.869,False,False
+Central,CSMT - Kasara,22,MSR059,DIVA,Diva Junction,Central,19.188756,73.041417,1.931,True,False
+Central,CSMT - Kasara,23,MSR060,KOPR,Kopar,Central,19.212423,73.078865,4.732,True,False
+Central,CSMT - Kasara,24,MSR061,DI,Dombivli,Central,19.218049,73.086135,0.987,False,False
+Central,CSMT - Kasara,25,MSR062,THK,Thakurli,Central,19.226281,73.098017,1.547,False,False
+Central,CSMT - Kasara,26,MSR063,KYN,Kalyan Junction,Central,19.235822,73.130810,3.603,True,False
+Central,CSMT - Kasara,27,MSR064,SHAD,Shahad,Central,19.243584,73.158075,2.990,False,False
+Central,CSMT - Kasara,28,MSR065,ABY,Ambivli,Central,19.268291,73.172246,3.124,False,False
+Central,CSMT - Kasara,29,MSR066,TLA,Titwala,Central,19.296383,73.203066,4.497,False,False
+Central,CSMT - Kasara,30,MSR067,KDV,Khadavli,Central,19.356724,73.219037,6.916,False,False
+Central,CSMT - Kasara,31,MSR068,VSD,Vasind,Central,19.406509,73.267468,7.514,False,False
+Central,CSMT - Kasara,32,MSR069,ASO,Asangaon,Central,19.439747,73.308012,5.634,False,False
+Central,CSMT - Kasara,33,MSR070,ATG,Atgaon,Central,19.503542,73.328257,7.404,False,False
+Central,CSMT - Kasara,34,MSR071,THS,Thansit,Central,19.550337,73.352240,5.779,False,False
+Central,CSMT - Kasara,35,MSR072,KE,Khardi,Central,19.580216,73.393825,5.479,False,False
+Central,CSMT - Kasara,36,MSR073,OMB,Umbermali,Central,19.628367,73.422953,6.163,False,False
+Central,CSMT - Kasara,37,MSR074,KSRA,Kasara,Central,19.648232,73.473589,5.745,False,True
+Central,CSMT - Khopoli,1,MSR038,CSMT,Chhatrapati Shivaji Maharaj Terminus,Central,18.940493,72.835786,0.000,True,True
+Central,CSMT - Khopoli,2,MSR039,MSD,Masjid,Central,18.952295,72.838177,1.336,True,False
+Central,CSMT - Khopoli,3,MSR040,SNRD,Sandhurst Road,Central,18.960924,72.839372,0.968,True,False
+Central,CSMT - Khopoli,4,MSR041,BY,Byculla,Central,18.976622,72.832794,1.878,False,False
+Central,CSMT - Khopoli,5,MSR042,CHG,Chinchpokli,Central,18.987198,72.832672,1.176,False,False
+Central,CSMT - Khopoli,6,MSR043,CRD,Currey Road,Central,18.993749,72.832856,0.729,False,False
+Central,CSMT - Khopoli,7,MSR044,PR,Parel,Central,19.009482,72.837661,1.821,True,False
+Central,CSMT - Khopoli,8,MSR045,DR,Dadar (Central),Central,19.017376,72.843026,1.043,True,False
+Central,CSMT - Khopoli,9,MSR046,MTN,Matunga,Central,19.027436,72.850147,1.346,False,False
+Central,CSMT - Khopoli,10,MSR047,SION,Sion,Central,19.046521,72.863283,2.532,False,False
+Central,CSMT - Khopoli,11,MSR048,CLA,Kurla,Central,19.065280,72.879380,2.686,True,False
+Central,CSMT - Khopoli,12,MSR049,VVH,Vidyavihar,Central,19.079542,72.897117,2.447,False,False
+Central,CSMT - Khopoli,13,MSR050,GC,Ghatkopar,Central,19.085693,72.908367,1.366,False,False
+Central,CSMT - Khopoli,14,MSR051,VK,Vikhroli,Central,19.111480,72.928021,3.534,False,False
+Central,CSMT - Khopoli,15,MSR052,KJMG,Kanjurmarg,Central,19.128653,72.928039,1.910,False,False
+Central,CSMT - Khopoli,16,MSR053,BND,Bhandup,Central,19.142757,72.937654,1.865,False,False
+Central,CSMT - Khopoli,17,MSR054,NHU,Nahur,Central,19.154640,72.946652,1.625,False,False
+Central,CSMT - Khopoli,18,MSR055,MLND,Mulund,Central,19.172137,72.956697,2.213,False,False
+Central,CSMT - Khopoli,19,MSR056,TNA,Thane,Central,19.186483,72.975766,2.560,True,False
+Central,CSMT - Khopoli,20,MSR057,KLVA,Kalwa,Central,19.195224,72.996333,2.368,False,False
+Central,CSMT - Khopoli,21,MSR058,MBQ,Mumbra,Central,19.189943,73.023075,2.869,False,False
+Central,CSMT - Khopoli,22,MSR059,DIVA,Diva Junction,Central,19.188756,73.041417,1.931,True,False
+Central,CSMT - Khopoli,23,MSR060,KOPR,Kopar,Central,19.212423,73.078865,4.732,True,False
+Central,CSMT - Khopoli,24,MSR061,DI,Dombivli,Central,19.218049,73.086135,0.987,False,False
+Central,CSMT - Khopoli,25,MSR062,THK,Thakurli,Central,19.226281,73.098017,1.547,False,False
+Central,CSMT - Khopoli,26,MSR063,KYN,Kalyan Junction,Central,19.235822,73.130810,3.603,True,False
+Central,CSMT - Khopoli,27,MSR075,VLDI,Vitthalwadi,Central,19.228420,73.149108,2.090,False,False
+Central,CSMT - Khopoli,28,MSR076,ULNR,Ulhasnagar,Central,19.217880,73.163078,1.878,False,False
+Central,CSMT - Khopoli,29,MSR077,ABH,Ambernath,Central,19.210061,73.184688,2.430,False,False
+Central,CSMT - Khopoli,30,MSR078,BUD,Badlapur,Central,19.166624,73.238906,7.466,False,False
+Central,CSMT - Khopoli,31,MSR079,VGI,Vangani,Central,19.094332,73.300895,10.345,False,False
+Central,CSMT - Khopoli,32,MSR080,SHLU,Shelu,Central,19.063516,73.317926,3.866,False,False
+Central,CSMT - Khopoli,33,MSR081,NRL,Neral Junction,Central,19.027431,73.318437,4.013,False,False
+Central,CSMT - Khopoli,34,MSR082,BVS,Bhivpuri Road,Central,18.970549,73.331437,6.471,False,False
+Central,CSMT - Khopoli,35,MSR083,KJT,Karjat,Central,18.909965,73.320963,6.826,False,False
+Central,CSMT - Khopoli,36,MSR084,PDI,Palasdari,Central,18.884354,73.320813,2.848,False,False
+Central,CSMT - Khopoli,37,MSR085,KLY,Kelavli,Central,18.844545,73.318912,4.431,False,False
+Central,CSMT - Khopoli,38,MSR086,DLV,Dolavli,Central,18.833163,73.320344,1.275,False,False
+Central,CSMT - Khopoli,39,MSR087,LWJ,Lowjee,Central,18.809571,73.335185,3.053,False,False
+Central,CSMT - Khopoli,40,MSR088,KHPI,Khopoli,Central,18.788473,73.346071,2.611,False,True
+Harbour,CSMT - Panvel,1,MSR038,CSMT,Chhatrapati Shivaji Maharaj Terminus,Central,18.940493,72.835786,0.000,True,True
+Harbour,CSMT - Panvel,2,MSR039,MSD,Masjid,Central,18.952295,72.838177,1.336,True,False
+Harbour,CSMT - Panvel,3,MSR040,SNRD,Sandhurst Road,Central,18.960924,72.839372,0.968,True,False
+Harbour,CSMT - Panvel,4,MSR089,DKRD,Dockyard Road,Central,18.967477,72.844548,0.910,False,False
+Harbour,CSMT - Panvel,5,MSR090,RRD,Reay Road,Central,18.977551,72.844101,1.121,False,False
+Harbour,CSMT - Panvel,6,MSR091,CTGN,Cotton Green,Central,18.987187,72.843896,1.072,False,False
+Harbour,CSMT - Panvel,7,MSR092,SVE,Sewri,Central,18.998780,72.854422,1.699,False,False
+Harbour,CSMT - Panvel,8,MSR093,VDLR,Vadala Road,Central,19.016136,72.858913,1.987,True,False
+Harbour,CSMT - Panvel,9,MSR095,GTBN,Guru Tegh Bahadur Nagar,Central,19.038005,72.864345,2.498,False,False
+Harbour,CSMT - Panvel,10,MSR096,CHF,Chunabhatti,Central,19.051770,72.869097,1.610,False,False
+Harbour,CSMT - Panvel,11,MSR048,CLA,Kurla,Central,19.065280,72.879380,1.851,True,False
+Harbour,CSMT - Panvel,12,MSR097,TKNG,Tilak Nagar,Central,19.065786,72.890470,1.167,False,False
+Harbour,CSMT - Panvel,13,MSR098,CMBR,Chembur,Central,19.062632,72.901140,1.175,False,False
+Harbour,CSMT - Panvel,14,MSR099,GV,Govandi,Central,19.055369,72.915070,1.672,False,False
+Harbour,CSMT - Panvel,15,MSR100,MNKD,Mankhurd,Central,19.048209,72.931714,1.922,False,False
+Harbour,CSMT - Panvel,16,MSR101,VSH,Vashi,Central,19.063291,72.998762,7.244,True,False
+Harbour,CSMT - Panvel,17,MSR102,SNCR,Sanpada,Central,19.065986,73.009533,1.171,True,False
+Harbour,CSMT - Panvel,18,MSR103,JNJ,Juinagar,Central,19.055865,73.018249,1.451,True,False
+Harbour,CSMT - Panvel,19,MSR104,NEU,Nerul,Central,19.033580,73.018158,2.478,True,False
+Harbour,CSMT - Panvel,20,MSR105,SWDK,Seawoods-Darave-Karave,Central,19.021819,73.019159,1.312,True,False
+Harbour,CSMT - Panvel,21,MSR106,BEPR,CBD Belapur,Central,19.019008,73.039130,2.123,True,False
+Harbour,CSMT - Panvel,22,MSR107,KHAG,Kharghar,Central,19.025841,73.059300,2.252,True,False
+Harbour,CSMT - Panvel,23,MSR108,MANR,Mansarovar,Central,19.016317,73.080883,2.504,True,False
+Harbour,CSMT - Panvel,24,MSR109,KNDS,Khandeshwar,Central,19.007756,73.095087,1.771,True,False
+Harbour,CSMT - Panvel,25,MSR110,PNVL,Panvel,Central,18.989424,73.122695,3.547,True,True
+Harbour,CSMT - Goregaon,1,MSR038,CSMT,Chhatrapati Shivaji Maharaj Terminus,Central,18.940493,72.835786,0.000,True,True
+Harbour,CSMT - Goregaon,2,MSR039,MSD,Masjid,Central,18.952295,72.838177,1.336,True,False
+Harbour,CSMT - Goregaon,3,MSR040,SNRD,Sandhurst Road,Central,18.960924,72.839372,0.968,True,False
+Harbour,CSMT - Goregaon,4,MSR089,DKRD,Dockyard Road,Central,18.967477,72.844548,0.910,False,False
+Harbour,CSMT - Goregaon,5,MSR090,RRD,Reay Road,Central,18.977551,72.844101,1.121,False,False
+Harbour,CSMT - Goregaon,6,MSR091,CTGN,Cotton Green,Central,18.987187,72.843896,1.072,False,False
+Harbour,CSMT - Goregaon,7,MSR092,SVE,Sewri,Central,18.998780,72.854422,1.699,False,False
+Harbour,CSMT - Goregaon,8,MSR093,VDLR,Vadala Road,Central,19.016136,72.858913,1.987,True,False
+Harbour,CSMT - Goregaon,9,MSR094,KCE,King's Circle,Central,19.031682,72.857737,1.733,False,False
+Harbour,CSMT - Goregaon,10,MSR011,MM,Mahim Junction,Western,19.040663,72.846604,1.538,True,False
+Harbour,CSMT - Goregaon,11,MSR012,BA,Bandra,Western,19.054979,72.840220,1.728,True,False
+Harbour,CSMT - Goregaon,12,MSR013,KHAR,Khar Road,Western,19.068241,72.840041,1.475,True,False
+Harbour,CSMT - Goregaon,13,MSR014,STC,Santacruz,Western,19.081522,72.841757,1.488,True,False
+Harbour,CSMT - Goregaon,14,MSR015,VLP,Vile Parle,Western,19.099910,72.844004,2.058,True,False
+Harbour,CSMT - Goregaon,15,MSR016,ADH,Andheri,Western,19.119698,72.846420,2.215,True,False
+Harbour,CSMT - Goregaon,16,MSR017,JOS,Jogeshwari,Western,19.141154,72.849421,2.407,True,False
+Harbour,CSMT - Goregaon,17,MSR018,RMAR,Ram Mandir,Western,19.151023,72.850147,1.100,True,False
+Harbour,CSMT - Goregaon,18,MSR019,GMN,Goregaon,Western,19.164869,72.849549,1.541,True,True
+Trans-Harbour,Thane - Vashi,1,MSR056,TNA,Thane,Central,19.186483,72.975766,0.000,True,True
+Trans-Harbour,Thane - Vashi,2,MSR111,DIGH,Digha Gaon,Central,19.180776,72.994430,2.060,False,False
+Trans-Harbour,Thane - Vashi,3,MSR112,AIRL,Airoli,Central,19.158523,72.999402,2.529,False,False
+Trans-Harbour,Thane - Vashi,4,MSR113,RABE,Rabale,Central,19.136636,73.002782,2.459,False,False
+Trans-Harbour,Thane - Vashi,5,MSR114,GNSL,Ghansoli,Central,19.116311,73.007020,2.303,False,False
+Trans-Harbour,Thane - Vashi,6,MSR115,KPHN,Kopar Khairane,Central,19.103245,73.011311,1.521,False,False
+Trans-Harbour,Thane - Vashi,7,MSR116,TUH,Turbhe,Central,19.076145,73.017699,3.087,True,False
+Trans-Harbour,Thane - Vashi,8,MSR102,SNCR,Sanpada,Central,19.065986,73.009533,1.419,True,False
+Trans-Harbour,Thane - Vashi,9,MSR101,VSH,Vashi,Central,19.063291,72.998762,1.171,True,True
+Trans-Harbour,Thane - Panvel,1,MSR056,TNA,Thane,Central,19.186483,72.975766,0.000,True,True
+Trans-Harbour,Thane - Panvel,2,MSR111,DIGH,Digha Gaon,Central,19.180776,72.994430,2.060,False,False
+Trans-Harbour,Thane - Panvel,3,MSR112,AIRL,Airoli,Central,19.158523,72.999402,2.529,False,False
+Trans-Harbour,Thane - Panvel,4,MSR113,RABE,Rabale,Central,19.136636,73.002782,2.459,False,False
+Trans-Harbour,Thane - Panvel,5,MSR114,GNSL,Ghansoli,Central,19.116311,73.007020,2.303,False,False
+Trans-Harbour,Thane - Panvel,6,MSR115,KPHN,Kopar Khairane,Central,19.103245,73.011311,1.521,False,False
+Trans-Harbour,Thane - Panvel,7,MSR116,TUH,Turbhe,Central,19.076145,73.017699,3.087,True,False
+Trans-Harbour,Thane - Panvel,8,MSR103,JNJ,Juinagar,Central,19.055865,73.018249,2.256,True,False
+Trans-Harbour,Thane - Panvel,9,MSR104,NEU,Nerul,Central,19.033580,73.018158,2.478,True,False
+Trans-Harbour,Thane - Panvel,10,MSR105,SWDK,Seawoods-Darave-Karave,Central,19.021819,73.019159,1.312,True,False
+Trans-Harbour,Thane - Panvel,11,MSR106,BEPR,CBD Belapur,Central,19.019008,73.039130,2.123,True,False
+Trans-Harbour,Thane - Panvel,12,MSR107,KHAG,Kharghar,Central,19.025841,73.059300,2.252,True,False
+Trans-Harbour,Thane - Panvel,13,MSR108,MANR,Mansarovar,Central,19.016317,73.080883,2.504,True,False
+Trans-Harbour,Thane - Panvel,14,MSR109,KNDS,Khandeshwar,Central,19.007756,73.095087,1.771,True,False
+Trans-Harbour,Thane - Panvel,15,MSR110,PNVL,Panvel,Central,18.989424,73.122695,3.547,True,True
+Nerul-Uran,Nerul - Uran,1,MSR104,NEU,Nerul,Central,19.033580,73.018158,0.000,True,True
+Nerul-Uran,Nerul - Uran,2,MSR105,SWDK,Seawoods-Darave-Karave,Central,19.021819,73.019159,1.312,True,False
+Nerul-Uran,Nerul - Uran,3,MSR117,TRGR,Targhar,Central,18.989942,73.034331,3.887,True,False
+Nerul-Uran,Nerul - Uran,4,MSR118,BMDR,Bamandongri,Central,18.975170,73.024404,1.946,False,False
+Nerul-Uran,Nerul - Uran,5,MSR119,KARP,Kharkopar,Central,18.959894,73.014132,2.013,False,False
+Nerul-Uran,Nerul - Uran,6,MSR120,GAVN,Gavhan,Central,18.935252,73.022235,2.870,False,False
+Nerul-Uran,Nerul - Uran,7,MSR121,SEMK,Shematikhar,Central,18.909200,73.015800,2.975,False,False
+Nerul-Uran,Nerul - Uran,8,MSR122,NESA,Nhava Sheva,Central,18.898061,72.987797,3.196,False,False
+Nerul-Uran,Nerul - Uran,9,MSR123,DRGI,Dronagiri,Central,18.881333,72.964731,3.058,False,False
+Nerul-Uran,Nerul - Uran,10,MSR124,URAN,Uran,Central,18.878419,72.952500,1.327,False,True
+Nerul-Uran,CBD Belapur - Uran,1,MSR106,BEPR,CBD Belapur,Central,19.019008,73.039130,0.000,True,True
+Nerul-Uran,CBD Belapur - Uran,2,MSR117,TRGR,Targhar,Central,18.989942,73.034331,3.271,True,False
+Nerul-Uran,CBD Belapur - Uran,3,MSR118,BMDR,Bamandongri,Central,18.975170,73.024404,1.946,False,False
+Nerul-Uran,CBD Belapur - Uran,4,MSR119,KARP,Kharkopar,Central,18.959894,73.014132,2.013,False,False
+Nerul-Uran,CBD Belapur - Uran,5,MSR120,GAVN,Gavhan,Central,18.935252,73.022235,2.870,False,False
+Nerul-Uran,CBD Belapur - Uran,6,MSR121,SEMK,Shematikhar,Central,18.909200,73.015800,2.975,False,False
+Nerul-Uran,CBD Belapur - Uran,7,MSR122,NESA,Nhava Sheva,Central,18.898061,72.987797,3.196,False,False
+Nerul-Uran,CBD Belapur - Uran,8,MSR123,DRGI,Dronagiri,Central,18.881333,72.964731,3.058,False,False
+Nerul-Uran,CBD Belapur - Uran,9,MSR124,URAN,Uran,Central,18.878419,72.952500,1.327,False,True
+Vasai-Diva-Panvel,Vasai Road - Panvel,1,MSR027,BSR,Vasai Road,Western,19.382668,72.832025,0.000,True,True
+Vasai-Diva-Panvel,Vasai Road - Panvel,2,MSR125,JCNR,Juchandra,Central,19.360464,72.872322,4.895,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,3,MSR126,KARD,Kaman Road,Central,19.336655,72.919084,5.575,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,4,MSR127,KHBV,Kharbav,Central,19.298321,72.984468,8.077,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,5,MSR128,BIRD,Bhiwandi Road,Central,19.268874,73.046312,7.270,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,6,MSR060,KOPR,Kopar,Central,19.212423,73.078865,7.147,True,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,7,MSR059,DIVA,Diva Junction,Central,19.188756,73.041417,4.732,True,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,8,MSR129,DTVL,Dativali,Central,19.187105,73.059181,1.875,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,9,MSR130,NIIJ,Nilaje,Central,19.154427,73.080360,4.260,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,10,MSR131,TPND,Taloja Panchnand,Central,19.079148,73.087858,8.408,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,11,MSR132,NVRD,Navade Road,Central,19.053846,73.103030,3.234,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,12,MSR133,KLMC,Kalamboli,Central,19.034471,73.114967,2.493,False,False
+Vasai-Diva-Panvel,Vasai Road - Panvel,13,MSR110,PNVL,Panvel,Central,18.989424,73.122695,5.074,True,True

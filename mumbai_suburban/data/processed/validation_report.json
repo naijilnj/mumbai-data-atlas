@@ -1,0 +1,29 @@
+{
+  "dataset": "Urbionic Dataset #001 \u2014 Mumbai Suburban Railway Stations",
+  "verified_date": "2026-11-29",
+  "total_unique_stations": 133,
+  "total_corridor_stop_records": 213,
+  "corridor_branches_count": 10,
+  "stations_by_zone": {
+    "Western": 37,
+    "Central": 96
+  },
+  "stations_by_primary_line": {
+    "Western": 37,
+    "Central": 51,
+    "Harbour": 22,
+    "Trans-Harbour": 6,
+    "Nerul-Uran": 8,
+    "Vasai-Diva-Panvel": 9
+  },
+  "interchange_stations_count": 35,
+  "terminus_stations_count": 13,
+  "total_platforms_across_network": 486,
+  "confidence_breakdown": {
+    "High": 128,
+    "Medium": 5
+  },
+  "inter_station_distance_outliers_gt_12_5km_or_lt_0_35km": [],
+  "validation_errors": [],
+  "validation_passed": true
+}

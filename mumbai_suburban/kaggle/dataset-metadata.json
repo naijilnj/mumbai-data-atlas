@@ -1,0 +1,17 @@
+{
+  "title": "Mumbai Suburban Railway Stations — Geospatial Dataset",
+  "subtitle": "Standardized locations, CRIS codes, platform counts & corridor topology (WR/CR)",
+  "id": "urbionic/mumbai-suburban-railway-stations",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0"
+    }
+  ],
+  "keywords": [
+    "india",
+    "cities and urban areas",
+    "railways",
+    "geospatial analysis",
+    "public transport"
+  ]
+}
