@@ -1,0 +1,69 @@
+{
+  "dataset_id": "Urbionic Dataset #002A",
+  "portal_url": "https://wr.indianrailways.gov.in/offerings/custom/Mumbai%20Suburban/preview/523",
+  "timetable_edition": "SWTT-78",
+  "timetable_effective_from": "2026-05-01",
+  "retrieved_at": "2026-11-30",
+  "documents": [
+    {
+      "source_url": "https://wr.indianrailways.gov.in/wr-view/HQ/Head%20Quarter/1777701123504-DN%20PTT%20W.E.F.%20%2001.05.2026.pdf",
+      "index_page_url": "https://wr.indianrailways.gov.in/offerings/custom/Mumbai%20Suburban/preview/523",
+      "local_filename": "wr_ptt78_dn_2026-05-01.pdf",
+      "retrieved_at": "2026-11-30",
+      "timetable_effective_from": "2026-05-01",
+      "operator": "Western Railway (Indian Railways)",
+      "document_type": "Down Main Line Suburban Public Time Table (SWTT-78)",
+      "file_size_bytes": 595563,
+      "page_count": 45,
+      "sha256": "8743ce02dd0adc776f042001e400a092d0e0a817f767e927ec33a8e6401b608f"
+    },
+    {
+      "source_url": "https://wr.indianrailways.gov.in/wr-view/HQ/Head%20Quarter/1777701192855-UP%20PTT%20W.E.F%2001.05.2026.pdf",
+      "index_page_url": "https://wr.indianrailways.gov.in/offerings/custom/Mumbai%20Suburban/preview/523",
+      "local_filename": "wr_ptt78_up_2026-05-01.pdf",
+      "retrieved_at": "2026-11-30",
+      "timetable_effective_from": "2026-05-01",
+      "operator": "Western Railway (Indian Railways)",
+      "document_type": "Up Main Line Suburban Public Time Table (SWTT-78)",
+      "file_size_bytes": 969967,
+      "page_count": 50,
+      "sha256": "e57e6fe73f581c0812f1e6b4c7ac20e61412623e9a9dba9fc20849c3fdae524f"
+    },
+    {
+      "source_url": "https://wr.indianrailways.gov.in/wr-view/HQ/Head%20Quarter/1777701279370-DN%20AC%20%20PTT%20%20%2001.05.2026.pdf",
+      "index_page_url": "https://wr.indianrailways.gov.in/offerings/custom/Mumbai%20Suburban/preview/523",
+      "local_filename": "wr_ptt78_dn_ac_2026-05-01.pdf",
+      "retrieved_at": "2026-11-30",
+      "timetable_effective_from": "2026-05-01",
+      "operator": "Western Railway (Indian Railways)",
+      "document_type": "Down AC EMU Public Time Table (SWTT-78 Cross-Validation Reference)",
+      "file_size_bytes": 388010,
+      "page_count": 6,
+      "sha256": "937e0d83b72afb24517f1276f1c0798088a093ceea15630fd0d24c7d686eeef8"
+    },
+    {
+      "source_url": "https://wr.indianrailways.gov.in/wr-view/HQ/Head%20Quarter/1777701330288-UP%20AC%20PTT%20%2001.05.2026.pdf",
+      "index_page_url": "https://wr.indianrailways.gov.in/offerings/custom/Mumbai%20Suburban/preview/523",
+      "local_filename": "wr_ptt78_up_ac_2026-05-01.pdf",
+      "retrieved_at": "2026-11-30",
+      "timetable_effective_from": "2026-05-01",
+      "operator": "Western Railway (Indian Railways)",
+      "document_type": "Up AC EMU Public Time Table (SWTT-78 Cross-Validation Reference)",
+      "file_size_bytes": 303285,
+      "page_count": 6,
+      "sha256": "0f370d100a4bccdcca5d10fc47e95c9dbc714d562ac6628540b3c4c402c23bdd"
+    },
+    {
+      "source_url": "https://wr.indianrailways.gov.in/wr-view/HQ/Head%20Quarter/1777728749169-PTT%2078%20FOR%20DAHANU%20ROAD%20SERVICES%20W.E.F.%20%2001.05.2026.pdf",
+      "index_page_url": "https://wr.indianrailways.gov.in/offerings/custom/Mumbai%20Suburban/preview/523",
+      "local_filename": "wr_ptt78_dahanu_2026-05-01.pdf",
+      "retrieved_at": "2026-11-30",
+      "timetable_effective_from": "2026-05-01",
+      "operator": "Western Railway (Indian Railways)",
+      "document_type": "Dahanu Road EMU Services Public Time Table (SWTT-78)",
+      "file_size_bytes": 65947,
+      "page_count": 2,
+      "sha256": "27650a4e1e2bca4efa897e8e286b8ffe9792ec57ea7678b446c951dbdbe63348"
+    }
+  ]
+}

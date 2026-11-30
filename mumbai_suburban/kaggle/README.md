@@ -1,4 +1,4 @@
-# Mumbai Suburban Railway Stations — Geospatial Dataset
+# Mumbai Suburban Railway Stations Dataset
 
 **Urbionic Dataset #001** · *Standardized station locations, CRIS station codes, platform counts, corridor sequences, and provenance for the Mumbai Suburban Railway network.*
 
@@ -34,7 +34,7 @@ This dataset provides a clean, validated, graph-ready geospatial reference of **
 
 ## 3. Files in This Dataset
 
-### `mumbai_suburban_stations.csv` *(133 rows — Primary Station Table)*
+### `mumbai_suburban_stations.csv` *(133 rows - Primary Station Table)*
 One row per distinct Indian Railways station complex.
 
 | Column | Type | Description | Example |
@@ -60,7 +60,7 @@ One row per distinct Indian Railways station complex.
 
 ---
 
-### `mumbai_suburban_station_lines.csv` *(213 rows — Corridor Sequence & Graph Table)*
+### `mumbai_suburban_station_lines.csv` *(213 rows - Corridor Sequence & Graph Table)*
 Normalized stop-by-stop ordering along all 10 operational branches. Because interchange stations (such as `Kurla`, `Vadala Road`, `Thane`, `Vashi`, `Nerul`, `Diva Junction`, and `Panvel`) sit at different sequential positions on different lines, this companion table preserves exact network topology for routing and graph analysis.
 
 | Column | Type | Description |
@@ -82,7 +82,7 @@ Normalized stop-by-stop ordering along all 10 operational branches. Because inte
 
 ## 4. Sources & Provenance
 
-1. **Indian Railways — Western Railway (WR) & Central Railway (CR):** Official suburban network rosters, CRIS station codes, divisional boundaries (`Mumbai WR` vs. `Mumbai CR`), Dadar platform renumbering notices, and commissioning releases for MUTP corridors (`Digha Gaon`, `Targhar`, `Gavhan`, `Uran`).
+1. **Indian Railways - Western Railway (WR) & Central Railway (CR):** Official suburban network rosters, CRIS station codes, divisional boundaries (`Mumbai WR` vs. `Mumbai CR`), Dadar platform renumbering notices, and commissioning releases for MUTP corridors (`Digha Gaon`, `Targhar`, `Gavhan`, `Uran`).
 2. **OpenStreetMap (`railway=station`, `railway=halt`, `railway=platform`):** Primary coordinate reference (`EPSG:4326`) and physical platform polygon/edge `ref` geometry verification via Overpass API (© OpenStreetMap contributors, ODbL).
 3. **Wikidata & English Wikipedia Station Infoboxes:** Cross-validation layer for `P296` station codes, `P625` coordinates, `P1103` / infobox platform counts, and historical renamings (`Prabhadevi`, `Ram Mandir`, `Seawoods-Darave-Karave`, `Shematikhar`).
 4. **DataMeet Indian Railways Repository:** Cross-check against open Indian Railways station master coordinates and codes.
@@ -116,6 +116,6 @@ Normalized stop-by-stop ordering along all 10 operational branches. Because inte
 
 Published under **CC BY-SA 4.0** (compatible with OpenStreetMap ODbL attribution requirements). Geographic coordinates and platform geometry checks incorporate data **© OpenStreetMap contributors** available under the Open Database License (ODbL).
 
-- **Curated by:** Urbionic — Open Urban Mobility Data Initiative
+- **Curated by:** Urbionic - Open Urban Mobility Data Initiative
 - **Dataset ID:** Urbionic Dataset `#001`
 - **Last Verified:** `2026-11-29`
