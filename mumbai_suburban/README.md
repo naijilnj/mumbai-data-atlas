@@ -1,4 +1,4 @@
-# Mumbai Suburban Railway Stations — Geospatial Dataset (`mumbai_suburban`)
+# Mumbai Suburban Railway Stations - Geospatial Dataset (`mumbai_suburban`)
 
 **Urbionic Dataset #001** · Standardized station coordinates, CRIS station codes, active platform counts, corridor sequences, and source provenance across the Mumbai Suburban Railway network.
 

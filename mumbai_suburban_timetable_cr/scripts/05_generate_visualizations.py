@@ -112,7 +112,7 @@ def main() -> None:
     ax.grid(axis="x", linestyle="--", alpha=0.4)
 
     fig.suptitle(
-        "Mumbai Central Railway Suburban Timetable — Operations & Frequency Atlas (Urbionic Dataset #002B)",
+        "Mumbai Central Railway Suburban Timetable - Operations & Frequency Atlas (Urbionic Dataset #002B)",
         fontsize=14.5,
         fontweight="bold",
         y=0.98,

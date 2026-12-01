@@ -1,10 +1,10 @@
 """Modular, strict-provenance parser for Western Railway SWTT-78 (w.e.f. 2026-05-01).
 
 Produces the 4-table hybrid research model + data_dictionary.csv + dataset_metadata.json:
-  1. `trains.csv`        — One row per scheduled train column (1,302 rows)
-  2. `stop_times.csv`    — One row per train × station stop (strict NULLs, no imputed arrivals)
-  3. `stations.csv`      — 37 WR stations mapped directly from Urbionic Dataset #001
-  4. `service_notes.csv` — Verbatim header & inline PDF annotations + source anomalies
+  1. `trains.csv` - One row per scheduled train column (1,302 rows)
+  2. `stop_times.csv` - One row per train × station stop (strict NULLs, no imputed arrivals)
+  3. `stations.csv` - 37 WR stations mapped directly from Urbionic Dataset #001
+  4. `service_notes.csv` - Verbatim header & inline PDF annotations + source anomalies
   5. `data_dictionary.csv`
 """
 
@@ -881,7 +881,7 @@ def main() -> None:
         "mode": "Suburban Rail",
         "primary_source": "Western Railway Official Suburban Public Time Table (SWTT-78)",
         "source_url": PORTAL_URL,
-        "station_master_reference": "Urbionic Dataset #001 — Mumbai Suburban Railway Stations (MSR001–MSR037)",
+        "station_master_reference": "Urbionic Dataset #001 - Mumbai Suburban Railway Stations (MSR001–MSR037)",
         "extracted_on": EXTRACTED_ON,
         "methodology": "Coordinate-aligned PDF extraction (pdfplumber) with strict non-imputation rules, stop-level page provenance, standalone AC EMU cross-validation, and official two-document Dahanu Road service reconciliation.",
         "known_limitations": [

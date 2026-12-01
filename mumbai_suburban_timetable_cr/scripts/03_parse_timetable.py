@@ -607,7 +607,7 @@ def build_data_dictionary() -> list[dict]:
         {"column_name": "service_type", "dataset_file": "trains.csv", "data_type": "string", "description": "Explicitly printed EMU service category (Suburban EMU or AC EMU; no inferred Fast/Slow)", "example": "Suburban EMU", "nullable": "False", "source": "Central Railway Official PTT PDF"},
         {"column_name": "coach_type", "dataset_file": "trains.csv", "data_type": "string", "description": "Explicit rolling stock air-conditioning class (Non-AC, AC, or AC (Mon-Fri) / Non-AC (Sat-Sun-Hol) for AC# services)", "example": "Non-AC", "nullable": "False", "source": "Central Railway Official PTT PDF"},
         {"column_name": "coach_count", "dataset_file": "trains.csv", "data_type": "integer", "description": "Explicitly printed coach formation (15 when marked 15 C or listed in official 15-Car PTT; NULL when unprinted)", "example": "15", "nullable": "True", "source": "Central Railway Official PTT PDF"},
-        {"column_name": "service_days", "dataset_file": "trains.csv", "data_type": "string", "description": "Explicitly printed operating day restriction (X -> NOT ON SUN & HOLIDAY; XX -> NOT ON SAT, SUN & HOLIDAY; NULL when unannotated — never inferred as Daily)", "example": "NOT ON SUN & HOLIDAY", "nullable": "True", "source": "Central Railway Official PTT PDF"},
+        {"column_name": "service_days", "dataset_file": "trains.csv", "data_type": "string", "description": "Explicitly printed operating day restriction (X -> NOT ON SUN & HOLIDAY; XX -> NOT ON SAT, SUN & HOLIDAY; NULL when unannotated - never inferred as Daily)", "example": "NOT ON SUN & HOLIDAY", "nullable": "True", "source": "Central Railway Official PTT PDF"},
         {"column_name": "stops_count", "dataset_file": "trains.csv", "data_type": "integer", "description": "Factual count of scheduled passenger station stops emitted for this train_id in stop_times.csv", "example": "29", "nullable": "False", "source": "Counted from stop_times.csv"},
         {"column_name": "stations_in_span_count", "dataset_file": "trains.csv", "data_type": "integer", "description": "Total physical corridor stations between origin and destination inclusive (stops_count == stations_in_span_count indicates all-stop run without inferring Fast/Slow)", "example": "29", "nullable": "False", "source": "Derived from corridor topology"},
         {"column_name": "notes", "dataset_file": "trains.csv", "data_type": "string", "description": "Semicolon-separated verbatim operational annotations for this train", "example": "Ladies 3-coach reserve ($); NOT ON SUN & HOLIDAY (X)", "nullable": "True", "source": "Central Railway Official PTT PDF"},
@@ -855,7 +855,7 @@ def main() -> None:
             add_note(None, "ac_designation", "AC EMU")
             if flags["has_hash"]:
                 coach_type = "AC (Mon-Fri) / Non-AC (Sat-Sun-Hol)"
-                add_note(None, "weekend_coach_substitution", "AC# — Runs as Non-AC on Saturday/Sunday/Nominated Holidays")
+                add_note(None, "weekend_coach_substitution", "AC# - Runs as Non-AC on Saturday/Sunday/Nominated Holidays")
             else:
                 coach_type = "AC"
         else:
@@ -1053,13 +1053,13 @@ def main() -> None:
         "dataset_name": "Mumbai Central Railway Suburban Train Timetable",
         "dataset_id": "Urbionic Dataset #002B",
         "dataset_version": "1.0.0",
-        "operator": "Central Railway (Indian Railways — Mumbai Division)",
+        "operator": "Central Railway (Indian Railways - Mumbai Division)",
         "geography": "Mumbai Metropolitan Region (Central Main, Harbour, Trans-Harbour, Port Line)",
         "mode": "Suburban Rail",
         "primary_source": "Central Railway Official Mumbai Suburban Public Time Tables (Main Line ML'24, Harbour Revised 2026-05-01, Trans-Harbour 2024-01-13, Port Line 2025-12-15)",
         "source_portal_url": PORTAL_URL,
         "source_archive_portal_url": ARCHIVE_PORTAL_URL,
-        "station_master_reference": "Urbionic Dataset #001 — Mumbai Suburban Railway Stations (canonical non-overlapping MSR038–MSR124 for CR corridors + MSR011–MSR019 for 9 shared WR/Harbour physical stations)",
+        "station_master_reference": "Urbionic Dataset #001 - Mumbai Suburban Railway Stations (canonical non-overlapping MSR038–MSR124 for CR corridors + MSR011–MSR019 for 9 shared WR/Harbour physical stations)",
         "extracted_on": EXTRACTED_ON,
         "corridor_effective_dates": {
             "Central Main": "2024-10-05",

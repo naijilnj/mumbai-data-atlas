@@ -1,4 +1,4 @@
-# Validation Report — Urbionic Dataset #002A (Western Railway Timetable 2026, `v1.0.1`)
+# Validation Report - Urbionic Dataset #002A (Western Railway Timetable 2026, `v1.0.1`)
 
 - **Timetable Edition:** Official Western Railway `SWTT-78` (`w.e.f. 2026-05-01`)
 - **Dataset Version:** `1.0.1`

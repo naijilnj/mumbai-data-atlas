@@ -41,7 +41,7 @@ def main() -> None:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Urbionic #001 — Mumbai Suburban Railway Interactive Atlas</title>
+  <title>Urbionic #001 - Mumbai Suburban Railway Interactive Atlas</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -77,7 +77,7 @@ def main() -> None:
 </head>
 <body>
   <div class="header-card">
-    <h1>Urbionic Dataset #001 — Mumbai Suburban Railway</h1>
+    <h1>Urbionic Dataset #001 - Mumbai Suburban Railway</h1>
     <p>Interactive validation &amp; network explorer across Western &amp; Central Railway suburban corridors.</p>
     <div class="kpi-row">
       <div class="kpi"><strong>133</strong>Stations</div>

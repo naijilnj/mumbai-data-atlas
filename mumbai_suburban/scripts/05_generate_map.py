@@ -1,5 +1,5 @@
 """Generate the publication-grade Urbionic Dataset #001 cartographic map:
-`Mumbai Suburban Railway Network — Station Map` (300 DPI PNG + zoomed core inset).
+`Mumbai Suburban Railway Network - Station Map` (300 DPI PNG + zoomed core inset).
 """
 
 from __future__ import annotations
@@ -392,7 +392,7 @@ def main() -> None:
     fig.text(
         0.04,
         0.945,
-        "MUMBAI SUBURBAN RAILWAY NETWORK — STATION & CORRIDOR ATLAS",
+        "MUMBAI SUBURBAN RAILWAY NETWORK - STATION & CORRIDOR ATLAS",
         color="#F8FAFC",
         fontsize=18.5,
         fontweight="bold",

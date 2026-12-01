@@ -1,4 +1,4 @@
-"""Build and validate Urbionic Dataset #001 — Mumbai Suburban Railway Stations.
+"""Build and validate Urbionic Dataset #001 - Mumbai Suburban Railway Stations.
 
 Outputs (written to both `data/processed/` and `kaggle/`):
   1. `mumbai_suburban_stations.csv` (133 unique stations across all 6 corridors)
@@ -484,7 +484,7 @@ def main() -> None:
         errors.append(f"Uncovered stations in line sequences: {valid_ids ^ covered_ids}")
 
     report = {
-        "dataset": "Urbionic Dataset #001 — Mumbai Suburban Railway Stations",
+        "dataset": "Urbionic Dataset #001 - Mumbai Suburban Railway Stations",
         "verified_date": VERIFIED_DATE,
         "total_unique_stations": len(stations_rows),
         "total_corridor_stop_records": len(line_rows),

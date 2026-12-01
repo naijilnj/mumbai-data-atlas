@@ -1,4 +1,4 @@
-# Mumbai Central Railway Suburban Train Timetable — 2026 (`v1.0.0`)
+# Mumbai Central Railway Suburban Train Timetable - 2026 (`v1.0.0`)
 
 **Urbionic Dataset #002B** · *Strict-provenance, normalized train-by-station schedules (`trains.csv`, `stop_times.csv`, `stations.csv`, `service_notes.csv`, `data_dictionary.csv`, and validation reports) covering all four Central Railway Mumbai Suburban corridors: **Central Main Line**, **Harbour Line**, **Trans-Harbour Line**, and **Port Line (Nerul/Belapur–Uran)**.*
 
@@ -10,7 +10,7 @@
 
 Central Railway's Mumbai Suburban network is one of the busiest urban rail systems in the world, operating **1,818 daily scheduled EMU services** across four interconnected corridors and **97 physical stations** (including shared Western/Harbour interchanges and the newly opened `Targhar` station on the Port Line).
 
-- **Operator:** Central Railway (Indian Railways — Mumbai Division)
+- **Operator:** Central Railway (Indian Railways - Mumbai Division)
 - **Validation Status:** **`PASS_WITH_DOCUMENTED_SOURCE_ANOMALIES`** (`unresolved_parser_errors = 0`, `source_values_omitted = 0`)
 - **Scale:** **`1,818` scheduled services** · **`32,094` stop records** · **`97` stations** · **`596` service notes** · **`64` documented schema fields**
 
@@ -23,7 +23,7 @@ Central Railway's Mumbai Suburban network is one of the busiest urban rail syste
 | **Port Line** *(Nerul/Belapur–Targhar–Uran)* | **50** | 2.8% | `2025-12-15` | `cr_ptt_port_line_2025-12-15.pdf` |
 | **Total** | **1,818** | **100%** | Per-row in `timetable_effective_from` | 12 official CR documents verified in `source_manifest.json` |
 
-- **By Explicit `service_type`:** `Suburban EMU`: `1,710` (`94.1%`) · `AC EMU`: `108` (`5.9%` — `80` Central Main + `28` Harbour, `100%` cross-validated against standalone AC PDFs)
+- **By Explicit `service_type`:** `Suburban EMU`: `1,710` (`94.1%`) · `AC EMU`: `108` (`5.9%` - `80` Central Main + `28` Harbour, `100%` cross-validated against standalone AC PDFs)
 - **By Explicit `service_days`:** `NULL` (unannotated): `1,479` · `NOT ON SUN & HOLIDAY` (`X`): `338` · `NOT ON SAT, SUN & HOLIDAY` (`XX`): `1`
 
 ---
@@ -62,7 +62,7 @@ Rather than forcing Central Railway stations into Western Railway IDs or duplica
    - **Harbour / Trans-Harbour Deduplication (`74` columns):** Removed `74` Trans-Harbour `TPL` (`990xx`) cross-reference columns printed in Harbour PDFs (retained in full in `Trans-Harbour`).
    - **Vadala Road Through-Service Stitching (`18` services):** Merged `98901`–`98918` (`PLGN`/`GNPL`) across Up and Down Harbour PDFs into single through journeys.
    - **PDF Missing Vertical Border (`1` anomaly):** `cr_ptt_up_main_2024-10-05.pdf` Page 2 Col 11 (`95802` / `97202`) split cleanly by PDF word x-coordinates.
-   - **PDF Inline Station Override (`1` anomaly):** `cr_ptt_dn_harbour_2026-05-01.pdf` Page 16, Train `91491` (`WBO 1` — Borivali Local) prints `"BVI"` in the blank Kurla row and `"21:50"` in Tilaknagar; mapped faithfully to `Borivali [BVI, MSR022]` without fabricating intermediate stops (`Malad`/`Kandivli`).
+ - **PDF Inline Station Override (`1` anomaly):** `cr_ptt_dn_harbour_2026-05-01.pdf` Page 16, Train `91491` (`WBO 1` - Borivali Local) prints `"BVI"` in the blank Kurla row and `"21:50"` in Tilaknagar; mapped faithfully to `Borivali [BVI, MSR022]` without fabricating intermediate stops (`Malad`/`Kandivli`).
 
 ---
 
@@ -71,5 +71,5 @@ Rather than forcing Central Railway stations into Western Railway IDs or duplica
 Published under **CC BY-SA 4.0**. Compiled from official Central Railway (Indian Railways) Mumbai Suburban Public Time Tables and linked to Urbionic Dataset `#001`.
 
 ```text
-Naijil Aji / Urbionic (2026). Mumbai Central Railway Suburban Train Timetable — 2026 (Urbionic Dataset #002B, v1.0.0). Mumbai Data Atlas.
+Naijil Aji / Urbionic (2026). Mumbai Central Railway Suburban Train Timetable - 2026 (Urbionic Dataset #002B, v1.0.0). Mumbai Data Atlas.
 ```

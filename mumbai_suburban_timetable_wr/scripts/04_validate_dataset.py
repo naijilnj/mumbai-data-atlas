@@ -207,7 +207,7 @@ def validate() -> dict:
     service_type_counts = dict(Counter(t["service_type"] for t in trains))
 
     report = {
-        "dataset": "Urbionic Dataset #002A — Mumbai Western Railway Suburban Train Timetable 2026",
+        "dataset": "Urbionic Dataset #002A - Mumbai Western Railway Suburban Train Timetable 2026",
         "dataset_version": "1.0.1",
         "timetable_effective_from": "2026-05-01",
         "validated_on": "2026-11-30",
@@ -256,7 +256,7 @@ def validate() -> dict:
     (VALIDATION_DIR / "validation_report.json").write_text(report_json_text, encoding="utf-8")
     (KAGGLE_DIR / "validation_report.json").write_text(report_json_text, encoding="utf-8")
 
-    md = f"""# Validation Report — Urbionic Dataset #002A (Western Railway Timetable 2026, `v1.0.1`)
+    md = f"""# Validation Report - Urbionic Dataset #002A (Western Railway Timetable 2026, `v1.0.1`)
 
 - **Timetable Edition:** Official Western Railway `SWTT-78` (`w.e.f. 2026-05-01`)
 - **Dataset Version:** `1.0.1`

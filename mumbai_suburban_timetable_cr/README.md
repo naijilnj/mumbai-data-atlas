@@ -1,4 +1,4 @@
-# Mumbai Central Railway Suburban Train Timetable — 2026 (`mumbai_suburban_timetable_cr`, `v1.0.0`)
+# Mumbai Central Railway Suburban Train Timetable - 2026 (`mumbai_suburban_timetable_cr`, `v1.0.0`)
 
 **Urbionic Dataset #002B** · Strict-provenance, research-grade relational timetable dataset (`trains.csv`, `stop_times.csv`, `stations.csv`, `service_notes.csv`, `data_dictionary.csv`) covering all four **Central Railway Mumbai Suburban corridors** (**Central Main**, **Harbour**, **Trans-Harbour**, **Port Line**) and linked 100% to [`mumbai_suburban` (`Dataset #001`)](../mumbai_suburban/).
 

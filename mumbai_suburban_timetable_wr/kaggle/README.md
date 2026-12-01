@@ -1,4 +1,4 @@
-# Mumbai Western Railway Suburban Train Timetable — 2026 (`SWTT-78`, `v1.0.1`)
+# Mumbai Western Railway Suburban Train Timetable - 2026 (`SWTT-78`, `v1.0.1`)
 
 **Urbionic Dataset #002A** · *Strict-provenance, normalized train-by-station schedules (`trains.csv`, `stop_times.csv`, `stations.csv`, `service_notes.csv`, `data_dictionary.csv`, and validation reports) extracted from Western Railway's official Mumbai Suburban Timetable effective `1 May 2026`.*
 
@@ -10,13 +10,13 @@
 
 Western Railway's Mumbai Suburban corridor (**Churchgate – Virar – Dahanu Road**) operates over 1,300 daily Electric Multiple Unit (EMU) services. Official schedules are published exclusively as multi-page `Station × Train` matrix PDFs where skipped stations, mid-column annotations, post-midnight wraparounds, and separate Dahanu Road extension tables prevent direct computational analysis.
 
-This dataset converts all **5 official Western Railway `SWTT-78` PDF schedules** into a normalized 4-table relational model designed for Python/Pandas analysis, GIS joining (via **Urbionic Dataset `#001`**), headway/frequency modeling, visualization, and future GTFS conversion — while adhering to **strict archival non-imputation rules** (`0` fabricated arrival times, `0` inferred `Fast`/`Slow` labels, `0` renamed train numbers, and `100%` stop-level document + page provenance).
+This dataset converts all **5 official Western Railway `SWTT-78` PDF schedules** into a normalized 4-table relational model designed for Python/Pandas analysis, GIS joining (via **Urbionic Dataset `#001`**), headway/frequency modeling, visualization, and future GTFS conversion - while adhering to **strict archival non-imputation rules** (`0` fabricated arrival times, `0` inferred `Fast`/`Slow` labels, `0` renamed train numbers, and `100%` stop-level document + page provenance).
 
 ---
 
 ## 2. Coverage & Timetable Validity
 
-- **Operator:** Western Railway (Indian Railways — Mumbai Central Division)
+- **Operator:** Western Railway (Indian Railways - Mumbai Central Division)
 - **Corridor:** Western Line (`Churchgate [CCG]` ↔ `Dahanu Road [DRD]`, all `37` stations)
 - **Timetable Edition:** Suburban Working / Public Time Table No. `78` (**`SWTT-78`**)
 - **Dataset Version:** **`1.0.1`** (`timetable_effective_from`: `2026-05-01`, `data_extracted_on`: `2026-11-30`)
@@ -29,13 +29,13 @@ This dataset converts all **5 official Western Railway `SWTT-78` PDF schedules**
 
 All records originate from **Western Railway's official Mumbai Suburban Time Table portal** (`https://wr.indianrailways.gov.in/offerings/custom/Mumbai%20Suburban/preview/523`), verified with SHA-256 cryptographic hashes in `source_manifest.json`:
 
-1. `wr_ptt78_dn_2026-05-01.pdf` (`45` pages — Down Main Line Suburban PTT)
-2. `wr_ptt78_up_2026-05-01.pdf` (`50` pages — Up Main Line Suburban PTT)
-3. `wr_ptt78_dn_ac_2026-05-01.pdf` (`6` pages — Down AC EMU PTT, 100% cross-validation match)
-4. `wr_ptt78_up_ac_2026-05-01.pdf` (`6` pages — Up AC EMU PTT, 100% cross-validation match)
-5. `wr_ptt78_dahanu_2026-05-01.pdf` (`2` pages — Dahanu Road EMU Services PTT-78)
+1. `wr_ptt78_dn_2026-05-01.pdf` (`45` pages - Down Main Line Suburban PTT)
+2. `wr_ptt78_up_2026-05-01.pdf` (`50` pages - Up Main Line Suburban PTT)
+3. `wr_ptt78_dn_ac_2026-05-01.pdf` (`6` pages - Down AC EMU PTT, 100% cross-validation match)
+4. `wr_ptt78_up_ac_2026-05-01.pdf` (`6` pages - Up AC EMU PTT, 100% cross-validation match)
+5. `wr_ptt78_dahanu_2026-05-01.pdf` (`2` pages - Dahanu Road EMU Services PTT-78)
 
-Every row in `trains.csv`, `stop_times.csv`, and `service_notes.csv` carries complete four-field provenance: `source`, `source_document` (exact PDF filename), `source_page` (exact 1-based page number where that stop/annotation is printed), and `timetable_effective_from`. Station coordinates, CRIS codes, and `MSR001`–`MSR037` keys link directly to **Urbionic Dataset `#001` (`Mumbai Suburban Railway Stations — Geospatial Dataset`)**.
+Every row in `trains.csv`, `stop_times.csv`, and `service_notes.csv` carries complete four-field provenance: `source`, `source_document` (exact PDF filename), `source_page` (exact 1-based page number where that stop/annotation is printed), and `timetable_effective_from`. Station coordinates, CRIS codes, and `MSR001`–`MSR037` keys link directly to **Urbionic Dataset `#001` (`Mumbai Suburban Railway Stations - Geospatial Dataset`)**.
 
 ---
 
@@ -53,10 +53,10 @@ Every row in `trains.csv`, `stop_times.csv`, and `service_notes.csv` carries com
 
 ### Key Field Definitions (`trains.csv`)
 - **`train_id`:** Unique dataset-level primary key for each scheduled service column (`WR_2026_DN_0001`..`WR_2026_DN_0664`, `WR_2026_UP_0001`..`WR_2026_UP_0638`). Always join `trains.csv`, `stop_times.csv`, and `service_notes.csv` on `train_id`.
-- **`train_number`:** Exact 5-digit (+ optional printed suffix such as `90007A`) train number **verbatim as printed** in the official WR PDF header. Never altered or renamed—when WR prints the same number on two distinct columns (`92218` on Up Pages 23 and 28), both rows retain `train_number = 92218` and are disambiguated by `train_id`.
+- **`train_number`:** Exact 5-digit (+ optional printed suffix such as `90007A`) train number **verbatim as printed** in the official WR PDF header. Never altered or renamed - when WR prints the same number on two distinct columns (`92218` on Up Pages 23 and 28), both rows retain `train_number = 92218` and are disambiguated by `train_id`.
 - **`stops_count`:** Factual count of scheduled passenger station stops emitted for that `train_id` in `stop_times.csv`.
 - **`stations_in_span_count`:** Total physical Western Line stations between `origin_station_code` and `destination_station_code` inclusive (`abs(seq_dest - seq_orig) + 1`). Because WR does not print `"Fast"` or `"Slow"` labels in the PDF text, comparing `stops_count == stations_in_span_count` (all-stop) vs. `stops_count < stations_in_span_count` (skip-stop) lets analysts classify stopping patterns transparently without editorial inference.
-- **`service_days`:** Explicitly printed day-of-week operating restriction from the PDF (`NOT ON SUN ONLY` or `NOT ON SUN & HOLIDAY`). Left `NULL` (empty) when no day restriction is printed on the column—never inferred as `"Daily"`.
+- **`service_days`:** Explicitly printed day-of-week operating restriction from the PDF (`NOT ON SUN ONLY` or `NOT ON SUN & HOLIDAY`). Left `NULL` (empty) when no day restriction is printed on the column - never inferred as `"Daily"`.
 
 ---
 
@@ -96,5 +96,5 @@ Automated validation distinguishes **documented source anomalies (`9`)**, **inte
 Published under **CC BY-SA 4.0**. Compiled from publicly published Western Railway (Indian Railways) suburban timetable documents (`SWTT-78`) and linked to Urbionic Dataset `#001`.
 
 ```text
-Naijil Aji / Urbionic (2026). Mumbai Western Railway Suburban Train Timetable — 2026 (Urbionic Dataset #002A, v1.0.1). Mumbai Data Atlas.
+Naijil Aji / Urbionic (2026). Mumbai Western Railway Suburban Train Timetable - 2026 (Urbionic Dataset #002A, v1.0.1). Mumbai Data Atlas.
 ```

@@ -1,4 +1,4 @@
-# Mumbai Western Railway Suburban Train Timetable — 2026 (`mumbai_suburban_timetable_wr`, `v1.0.1`)
+# Mumbai Western Railway Suburban Train Timetable - 2026 (`mumbai_suburban_timetable_wr`, `v1.0.1`)
 
 **Urbionic Dataset #002A** · Strict-provenance, research-grade relational timetable dataset (`trains.csv`, `stop_times.csv`, `stations.csv`, `service_notes.csv`, `data_dictionary.csv`) extracted from Western Railway's official **SWTT-78 (`w.e.f. 1 May 2026`)** PDFs and linked to [`mumbai_suburban` (`Dataset #001`)](../mumbai_suburban/).
 

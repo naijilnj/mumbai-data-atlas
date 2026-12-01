@@ -20,7 +20,7 @@ DOC_SPECS = [
         "direction_scope": "Down",
         "role": "Primary Timetable",
         "timetable_effective_from": "2024-10-05",
-        "title": "Central Railway Suburban Public Time Table — Down Main Line (ML'24)",
+        "title": "Central Railway Suburban Public Time Table - Down Main Line (ML'24)",
         "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1728294831372-SUB%20PTT%20DN%20ML'24.pdf",
     },
     {
@@ -29,7 +29,7 @@ DOC_SPECS = [
         "direction_scope": "Up",
         "role": "Primary Timetable",
         "timetable_effective_from": "2024-10-05",
-        "title": "Central Railway Suburban Public Time Table — Up Main Line (ML'24)",
+        "title": "Central Railway Suburban Public Time Table - Up Main Line (ML'24)",
         "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1728294891897-SUB%20PTT%20UP%20ML'24.pdf",
     },
     {
@@ -38,7 +38,7 @@ DOC_SPECS = [
         "direction_scope": "Down",
         "role": "Primary Timetable",
         "timetable_effective_from": "2026-05-01",
-        "title": "Central Railway Revised Harbour Line PTT — Down (w.e.f. 01.05.2026)",
+        "title": "Central Railway Revised Harbour Line PTT - Down (w.e.f. 01.05.2026)",
         "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1777550323377-DN%20HB%20REVISED%20PTT%20WEF%2001.05.2026.pdf",
     },
     {
@@ -47,7 +47,7 @@ DOC_SPECS = [
         "direction_scope": "Up",
         "role": "Primary Timetable",
         "timetable_effective_from": "2026-05-01",
-        "title": "Central Railway Revised Harbour Line PTT — Up (w.e.f. 01.05.2026)",
+        "title": "Central Railway Revised Harbour Line PTT - Up (w.e.f. 01.05.2026)",
         "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1777550366723-UP%20HB%20REVISED%20PTT%20WEF%2001.05.2026.pdf",
     },
     {
@@ -74,7 +74,7 @@ DOC_SPECS = [
         "direction_scope": "Down & Up",
         "role": "AC Cross-Validation / Supplement",
         "timetable_effective_from": "2025-04-16",
-        "title": "Central Railway Suburban AC Services — Main Line (w.e.f. 16.04.2025)",
+        "title": "Central Railway Suburban AC Services - Main Line (w.e.f. 16.04.2025)",
         "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1770378640224-Suburban%20AC%20Services%20wef%2016.04.2025.pdf",
     },
     {
@@ -153,8 +153,8 @@ def main() -> None:
         )
 
     manifest = {
-        "dataset": "Urbionic Dataset #002B — Mumbai Central Railway Suburban Train Timetable",
-        "operator": "Central Railway (Indian Railways — Mumbai Division)",
+        "dataset": "Urbionic Dataset #002B - Mumbai Central Railway Suburban Train Timetable",
+        "operator": "Central Railway (Indian Railways - Mumbai Division)",
         "portal_url": PORTAL_URL,
         "archive_portal_url": ARCHIVE_PORTAL_URL,
         "retrieved_on": RETRIEVED_ON,

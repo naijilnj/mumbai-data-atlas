@@ -223,7 +223,7 @@ def main() -> None:
     fig.text(
         0.05,
         0.942,
-        "WESTERN RAILWAY MUMBAI SUBURBAN TIMETABLE 2026 — OPERATIONS & FREQUENCY ATLAS",
+        "WESTERN RAILWAY MUMBAI SUBURBAN TIMETABLE 2026 - OPERATIONS & FREQUENCY ATLAS",
         color=TEXT_MAIN,
         fontsize=17.5,
         fontweight="bold",

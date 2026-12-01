@@ -1,6 +1,6 @@
-# Validation Report — Urbionic Dataset #002B (Central Railway Suburban Timetable, `v1.0.0`)
+# Validation Report - Urbionic Dataset #002B (Central Railway Suburban Timetable, `v1.0.0`)
 
-- **Operator:** Central Railway (Indian Railways — Mumbai Division)
+- **Operator:** Central Railway (Indian Railways - Mumbai Division)
 - **Validated On:** `2026-12-01`
 - **Validation Status:** **`PASS_WITH_DOCUMENTED_SOURCE_ANOMALIES`** (`unresolved_parser_errors = 0`)
 
@@ -54,7 +54,7 @@
 - `cr_ptt_up_main_2024-10-05.pdf`, Page `2`, Column `11`: Trains `95802` (`DL 4`) and `97202` (`DL 2`) lacked an inner vertical rule and were cleanly split by exact PDF word x-coordinates with zero lost stops.
 
 ### B. PDF Inline Station-Override Layout (`source_table_layout_overrides = 1`)
-- `cr_ptt_dn_harbour_2026-05-01.pdf`, Page `16`, Train `91491` (`WBO 1` — Borivali Local): Because the Harbour table ends the Western branch at Goregaon, the official PDF prints `"BVI"` in the blank `Kurla` row and `"21:50"` in the `Tilaknagar` row. Mapped faithfully to `Borivali [BVI, MSR022]` without fabricating intermediate stops (`Malad`/`Kandivli`), and logged in `service_notes.csv`.
+- `cr_ptt_dn_harbour_2026-05-01.pdf`, Page `16`, Train `91491` (`WBO 1` - Borivali Local): Because the Harbour table ends the Western branch at Goregaon, the official PDF prints `"BVI"` in the blank `Kurla` row and `"21:50"` in the `Tilaknagar` row. Mapped faithfully to `Borivali [BVI, MSR022]` without fabricating intermediate stops (`Malad`/`Kandivli`), and logged in `service_notes.csv`.
 
 ### C. Non-Monotonic Printed Timestamps Preserved Verbatim (`source_time_anomalies = 0`)
 - None
