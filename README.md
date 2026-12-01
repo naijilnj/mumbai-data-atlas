@@ -2,7 +2,7 @@
 
 Open, validated geospatial and urban mobility datasets, reproducible pipelines, maps, and a unified Python library for the **Mumbai Metropolitan Region (MMR)**.
 
-**Mumbai Atlas is a project under [Urbionic](https://github.com/naijilnj/mumbai-data-atlas).**
+**Mumbai Atlas is a project under [Urbionic](https://github.com/naijilnj/mumbai-data-atlas), created and maintained by Naijil Aji.**
 
 ---
 

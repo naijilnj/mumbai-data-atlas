@@ -8,6 +8,7 @@ venv/
 env/
 build/
 dist/
+dist_test/
 *.egg-info/
 
 # OS / Editor

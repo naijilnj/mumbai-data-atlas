@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "mumbai-atlas"
 version = "0.1.0"
 description = "Python library for the Mumbai Data Atlas - open, validated geospatial and suburban railway timetable datasets for the Mumbai Metropolitan Region (a project under Urbionic)."
-readme = "README.md"
+readme = "PYPI_README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
