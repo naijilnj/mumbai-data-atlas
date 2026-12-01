@@ -1,0 +1,85 @@
+{
+  "dataset": "Urbionic Dataset #002B \u2014 Mumbai Central Railway Suburban Train Timetable",
+  "dataset_version": "1.0.0",
+  "validated_on": "2026-12-01",
+  "validation_status": "PASS_WITH_DOCUMENTED_SOURCE_ANOMALIES",
+  "validation_passed": true,
+  "total_trains": 1818,
+  "trains_by_corridor": {
+    "Central Main": 892,
+    "Harbour": 614,
+    "Trans-Harbour": 262,
+    "Port Line": 50
+  },
+  "trains_by_direction": {
+    "Down": 905,
+    "Up": 895,
+    "Through": 18
+  },
+  "trains_by_service_type": {
+    "Suburban EMU": 1710,
+    "AC EMU": 108
+  },
+  "trains_by_service_days": {
+    "NULL (unannotated)": 1479,
+    "NOT ON SUN & HOLIDAY": 338,
+    "NOT ON SAT, SUN & HOLIDAY": 1
+  },
+  "total_stop_records": 32094,
+  "total_stations": 97,
+  "stations_matched_to_ds001": 97,
+  "total_service_notes": 596,
+  "data_dictionary_columns_documented": 64,
+  "raw_manifest_documents_verified": 12,
+  "reconciliation": {
+    "extracted_on": "2026-12-01",
+    "origin_records_audited": 1818,
+    "harbour_thb_crossref_columns_deduplicated": 74,
+    "harbour_vadala_through_services_stitched": 18,
+    "ac_main_crossref_matched": "80/80",
+    "ac_harbour_crossref_matched": "28/28",
+    "main_15car_crossref_matched": "51/54",
+    "up_main_merged_columns_split": 1
+  },
+  "source_anomalies_total": 2,
+  "source_parse_anomalies": 0,
+  "source_time_anomalies": 0,
+  "duplicate_source_headers": 0,
+  "pdf_merged_column_splits": 1,
+  "source_table_layout_overrides": 1,
+  "harbour_through_merges": 18,
+  "source_values_omitted": 0,
+  "unresolved_parser_errors": 0,
+  "checks": {
+    "dup_train_ids": 0,
+    "dup_stop_records": 0,
+    "missing_train_numbers": 0,
+    "missing_origin_dest": 0,
+    "missing_station_names": 0,
+    "missing_times": 0,
+    "invalid_time_formats": 0,
+    "unknown_stations": 0,
+    "orphan_stops": 0,
+    "orphan_notes": 0,
+    "missing_stop_provenance": 0,
+    "origin_policy_violations": 0,
+    "non_monotonic_sequences": 0,
+    "trains_with_lt_2_stops": 0,
+    "span_lt_stops_errors": 0,
+    "schema_mismatches": 0
+  },
+  "duplicate_printed_train_headers": [],
+  "non_monotonic_times_details": [],
+  "annotations_by_type": {
+    "service_days_restriction": 339,
+    "ac_designation": 108,
+    "ac_upgrade_crossref": 14,
+    "weekend_coach_substitution": 14,
+    "coach_count": 51,
+    "coach_count_15car_crossref": 29,
+    "ladies_coach_reservation": 20,
+    "pdf_merged_column_split": 2,
+    "source_table_layout_override": 1,
+    "harbour_vadala_through_merge": 18
+  }
+}

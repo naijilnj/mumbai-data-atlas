@@ -1,16 +1,43 @@
 {
   "dataset": "Urbionic Dataset #002A \u2014 Mumbai Western Railway Suburban Train Timetable 2026",
+  "dataset_version": "1.0.1",
   "timetable_effective_from": "2026-05-01",
   "validated_on": "2026-11-30",
+  "validation_status": "PASS_WITH_DOCUMENTED_SOURCE_ANOMALIES",
   "validation_passed": true,
   "total_trains": 1302,
   "trains_down": 664,
   "trains_up": 638,
   "total_stop_records": 20751,
   "total_stations": 37,
+  "total_service_notes": 1648,
   "stations_matched_to_ds001": 37,
-  "data_dictionary_columns_documented": 59,
+  "data_dictionary_columns_documented": 60,
   "raw_manifest_documents_verified": 5,
+  "origin_records_audited": 1302,
+  "origin_records_corrected": 0,
+  "corrected_train_ids": [],
+  "train_93001_virar_investigation": {
+    "train_id": "WR_2026_DN_0001",
+    "train_number": "93001",
+    "origin_station_code": "VR",
+    "origin_station": "Virar",
+    "raw_pdf_printed_time": "04:50",
+    "arrival_time": null,
+    "departure_time": "04:50",
+    "halt_minutes": null,
+    "source_document": "wr_ptt78_dn_2026-05-01.pdf",
+    "source_page": 1,
+    "verified_in_dahanu_pdf_as_well": "04:50",
+    "finding": "Explicitly printed as 04:50 at Virar in both wr_ptt78_dn_2026-05-01.pdf (Page 1) and wr_ptt78_dahanu_2026-05-01.pdf (Page 1); already populated as departure_time='04:50', arrival_time=NULL, halt_minutes=NULL in hybrid v1.0.0/v1.0.1."
+  },
+  "source_anomalies_total": 9,
+  "source_parse_anomalies": 1,
+  "source_time_anomalies": 1,
+  "duplicate_source_headers": 1,
+  "source_service_renumbering": 6,
+  "source_values_omitted": 1,
+  "unresolved_parser_errors": 0,
   "duplicate_records": 0,
   "duplicate_printed_train_headers_in_source": [
     {
@@ -24,6 +51,8 @@
   "missing_times": 0,
   "invalid_time_formats": 0,
   "unknown_stations": 0,
+  "missing_stop_provenance": 0,
+  "origin_policy_violations": 0,
   "non_monotonic_sequences": 0,
   "non_monotonic_times": 1,
   "non_monotonic_times_details": [
@@ -33,7 +62,9 @@
       "station_code": "DIC",
       "station_name": "Dahisar",
       "printed_time": "09:23",
-      "previous_stop_minutes": 566
+      "previous_stop_minutes": 566,
+      "source_document": "wr_ptt78_up_2026-05-01.pdf",
+      "source_page": 13
     }
   ],
   "annotation_count": 1648,
@@ -57,7 +88,6 @@
     "AC EMU": 145,
     "Ladies Special EMU": 8
   },
-  "parse_errors": 1,
   "parse_anomalies_details": [
     {
       "train_id": "WR_2026_UP_0337",
@@ -73,8 +103,9 @@
     }
   ],
   "warnings": [
-    "Found 1 duplicate train_number header(s) in source PDF (preserved separately via unique train_id): [{'direction': 'Up', 'train_number': '92218', 'occurrences': 2}]",
-    "Omitted 1 unparseable Excel serial float cell(s) from stop_times and logged verbatim in service_notes.csv.",
-    "Preserved 1 non-monotonic timestamp(s) printed verbatim in official WR PDF and flagged in stop_times/service_notes."
+    "duplicate_source_headers=1: Preserved exact printed train_number on duplicate header(s) via unique train_id: [{'direction': 'Up', 'train_number': '92218', 'occurrences': 2}]",
+    "source_parse_anomalies=1 (source_values_omitted=1): Omitted unformatted Excel serial float '0.6715' on Train 90534 at Prabhadevi without imputation and logged in service_notes.csv.",
+    "source_time_anomalies=1: Preserved non-monotonic timestamp '09:26' on Train 90280 at Mira Road verbatim and flagged in stop_times.csv & service_notes.csv.",
+    "source_service_renumbering=6: Reconciled six 12-CAR Virar boundary placeholders in Main DN/UP to their official 15-CAR Virar-Dahanu schedules in wr_ptt78_dahanu_2026-05-01.pdf, retaining original relationship in service_notes.csv."
   ]
 }

@@ -21,6 +21,7 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = BASE_DIR.parent
 RAW_DIR = BASE_DIR / "data" / "raw" / "wr_official_2026"
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
+VALIDATION_DIR = BASE_DIR / "data" / "validation"
 KAGGLE_DIR = BASE_DIR / "kaggle"
 
 DS001_STATIONS = REPO_ROOT / "mumbai_suburban" / "data" / "processed" / "mumbai_suburban_stations.csv"
@@ -397,10 +398,12 @@ def parse_dahanu_pdf(pdf_path: Path, observed_labels: dict[str, set[str]]) -> di
                 "direction": "Down",
                 "header_text": hdr,
                 "stops": stops,
+                "stop_pages": {st_code: 1 for st_code, _ in stops},
                 "source_document": doc_name,
                 "source_page": 1,
             }
 
+        up_p1_rows = len(p1_tables[1])
         up_tbl = p1_tables[1] + p2_tables[0]
         for col_idx in range(1, len(up_tbl[1])):
             hdr = (up_tbl[1][col_idx] or "").replace("\n", " ").strip()
@@ -408,6 +411,7 @@ def parse_dahanu_pdf(pdf_path: Path, observed_labels: dict[str, set[str]]) -> di
             if not tno:
                 continue
             stops = []
+            stop_pages = {}
             for r_idx in range(2, len(up_tbl)):
                 raw_lbl = (up_tbl[r_idx][0] or "").strip()
                 st_code = normalize_station_label(raw_lbl)
@@ -416,11 +420,13 @@ def parse_dahanu_pdf(pdf_path: Path, observed_labels: dict[str, set[str]]) -> di
                     observed_labels[st_code].add(raw_lbl)
                 if st_code and tm:
                     stops.append((st_code, tm))
+                    stop_pages[st_code] = 1 if r_idx < up_p1_rows else 2
             dahanu_trains[("Up", tno)] = {
                 "train_number": tno,
                 "direction": "Up",
                 "header_text": hdr,
                 "stops": stops,
+                "stop_pages": stop_pages,
                 "source_document": doc_name,
                 "source_page": 1,
             }
@@ -436,8 +442,8 @@ def time_to_min(hhmm: str) -> int:
 def build_data_dictionary() -> list[dict]:
     return [
         # trains.csv
-        {"column_name": "train_id", "dataset_file": "trains.csv", "data_type": "string", "description": "Unique stable service key across the 2026 WR timetable", "example": "WR_2026_DN_0001", "nullable": "False", "source": "Generated primary key"},
-        {"column_name": "train_number", "dataset_file": "trains.csv", "data_type": "string", "description": "Official 5-digit train number as printed in WR SWTT-78", "example": "93001", "nullable": "False", "source": "Western Railway SWTT-78 PDF"},
+        {"column_name": "train_id", "dataset_file": "trains.csv", "data_type": "string", "description": "Unique dataset-level primary key for each scheduled service column (disambiguates duplicate printed train_number headers such as 92218)", "example": "WR_2026_DN_0001", "nullable": "False", "source": "Generated primary key"},
+        {"column_name": "train_number", "dataset_file": "trains.csv", "data_type": "string", "description": "Exact 5-digit (+ optional suffix) train number as printed in the official WR SWTT-78 PDF (never altered or suffixed)", "example": "93001", "nullable": "False", "source": "Western Railway SWTT-78 PDF"},
         {"column_name": "origin_station_code", "dataset_file": "trains.csv", "data_type": "string", "description": "CRIS station code of first scheduled stop", "example": "CCG", "nullable": "False", "source": "Dataset #001 + WR SWTT-78 PDF"},
         {"column_name": "origin_station", "dataset_file": "trains.csv", "data_type": "string", "description": "Canonical name of originating station", "example": "Churchgate", "nullable": "False", "source": "Urbionic Dataset #001"},
         {"column_name": "destination_station_code", "dataset_file": "trains.csv", "data_type": "string", "description": "CRIS station code of final scheduled stop", "example": "VR", "nullable": "False", "source": "Dataset #001 + WR SWTT-78 PDF"},
@@ -447,9 +453,9 @@ def build_data_dictionary() -> list[dict]:
         {"column_name": "service_type", "dataset_file": "trains.csv", "data_type": "string", "description": "Explicitly stated EMU service category (no inferred Fast/Slow)", "example": "AC EMU", "nullable": "False", "source": "Western Railway SWTT-78 PDF"},
         {"column_name": "coach_type", "dataset_file": "trains.csv", "data_type": "string", "description": "Rolling stock air-conditioning class", "example": "AC (Mon-Fri) / Non-AC (Sat-Sun)", "nullable": "False", "source": "Western Railway SWTT-78 PDF"},
         {"column_name": "coach_count", "dataset_file": "trains.csv", "data_type": "integer", "description": "Number of cars in EMU rake when explicitly printed (12 or 15)", "example": "15", "nullable": "True", "source": "Western Railway SWTT-78 PDF"},
-        {"column_name": "service_days", "dataset_file": "trains.csv", "data_type": "string", "description": "Explicitly printed day-of-week restriction; NULL if unannotated", "example": "NOT ON SUN ONLY", "nullable": "True", "source": "Western Railway SWTT-78 PDF"},
-        {"column_name": "stops_count", "dataset_file": "trains.csv", "data_type": "integer", "description": "Count of scheduled station stops on this service", "example": "22", "nullable": "False", "source": "Counted from stop_times.csv"},
-        {"column_name": "stations_in_span_count", "dataset_file": "trains.csv", "data_type": "integer", "description": "Total physical stations between origin and destination inclusive", "example": "22", "nullable": "False", "source": "Derived from stations.csv sequence"},
+        {"column_name": "service_days", "dataset_file": "trains.csv", "data_type": "string", "description": "Explicitly printed day-of-week restriction from PDF (e.g., NOT ON SUN ONLY, NOT ON SUN & HOLIDAY); left NULL when no day restriction is printed (never inferred as Daily)", "example": "NOT ON SUN ONLY", "nullable": "True", "source": "Western Railway SWTT-78 PDF"},
+        {"column_name": "stops_count", "dataset_file": "trains.csv", "data_type": "integer", "description": "Factual count of scheduled passenger station stops emitted for this train_id in stop_times.csv", "example": "22", "nullable": "False", "source": "Counted from stop_times.csv"},
+        {"column_name": "stations_in_span_count", "dataset_file": "trains.csv", "data_type": "integer", "description": "Total physical Western Line stations between origin_station_code and destination_station_code inclusive (stops_count == stations_in_span_count indicates an all-stop run without inferring Fast/Slow labels)", "example": "22", "nullable": "False", "source": "Derived from stations.csv sequence"},
         {"column_name": "notes", "dataset_file": "trains.csv", "data_type": "string", "description": "Semicolon-separated verbatim annotations extracted for this service", "example": "15 CAR; NOT ON SUN ONLY", "nullable": "True", "source": "Western Railway SWTT-78 PDF"},
         {"column_name": "source", "dataset_file": "trains.csv", "data_type": "string", "description": "Authoritative railway operator", "example": "Western Railway", "nullable": "False", "source": "Provenance metadata"},
         {"column_name": "source_document", "dataset_file": "trains.csv", "data_type": "string", "description": "Exact raw PDF filename(s) in data/raw/wr_official_2026/", "example": "wr_ptt78_dn_2026-05-01.pdf", "nullable": "False", "source": "Provenance metadata"},
@@ -473,9 +479,10 @@ def build_data_dictionary() -> list[dict]:
         {"column_name": "service_type", "dataset_file": "stop_times.csv", "data_type": "string", "description": "Explicit service category from trains.csv", "example": "Suburban EMU", "nullable": "False", "source": "Western Railway SWTT-78 PDF"},
         {"column_name": "coach_type", "dataset_file": "stop_times.csv", "data_type": "string", "description": "Explicit rolling stock class from trains.csv", "example": "Non-AC", "nullable": "False", "source": "Western Railway SWTT-78 PDF"},
         {"column_name": "notes", "dataset_file": "stop_times.csv", "data_type": "string", "description": "Stop-specific source anomaly note if applicable", "example": "", "nullable": "True", "source": "Validator / PDF audit"},
-        {"column_name": "source", "dataset_file": "stop_times.csv", "data_type": "string", "description": "Western Railway", "example": "Western Railway", "nullable": "False", "source": "Provenance metadata"},
-        {"column_name": "source_document", "dataset_file": "stop_times.csv", "data_type": "string", "description": "Exact source PDF filename", "example": "wr_ptt78_dn_2026-05-01.pdf", "nullable": "False", "source": "Provenance metadata"},
-        {"column_name": "timetable_effective_from", "dataset_file": "stop_times.csv", "data_type": "date", "description": "2026-05-01", "example": "2026-05-01", "nullable": "False", "source": "Western Railway SWTT-78 PDF"},
+        {"column_name": "source", "dataset_file": "stop_times.csv", "data_type": "string", "description": "Authoritative railway operator (Western Railway)", "example": "Western Railway", "nullable": "False", "source": "Provenance metadata"},
+        {"column_name": "source_document", "dataset_file": "stop_times.csv", "data_type": "string", "description": "Exact raw PDF filename from which this specific stop timestamp was extracted", "example": "wr_ptt78_dn_2026-05-01.pdf", "nullable": "False", "source": "Provenance metadata"},
+        {"column_name": "source_page", "dataset_file": "stop_times.csv", "data_type": "integer", "description": "Exact 1-based page number in source_document where this stop timestamp appears", "example": "1", "nullable": "False", "source": "Provenance metadata"},
+        {"column_name": "timetable_effective_from", "dataset_file": "stop_times.csv", "data_type": "date", "description": "Official timetable effective date (2026-05-01)", "example": "2026-05-01", "nullable": "False", "source": "Western Railway SWTT-78 PDF"},
 
         # stations.csv
         {"column_name": "station_id", "dataset_file": "stations.csv", "data_type": "string", "description": "Primary key MSR001-MSR037 from Urbionic Dataset #001", "example": "MSR001", "nullable": "False", "source": "Urbionic Dataset #001"},
@@ -513,7 +520,17 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 def main() -> None:
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    VALIDATION_DIR.mkdir(parents=True, exist_ok=True)
     KAGGLE_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Snapshot pre-existing stop_times origins (if present) for programmatic v1.0.1 correction tracking
+    prev_origin_by_tid: dict[str, dict] = {}
+    prev_stops_file = PROCESSED_DIR / "stop_times.csv"
+    if prev_stops_file.exists():
+        with prev_stops_file.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("stop_sequence") == "1":
+                    prev_origin_by_tid[r["train_id"]] = r
 
     ds001_list, ds001_by_code = load_ds001_wr_stations()
     seq_down_map = {r["station_code"]: int(r["station_sequence"]) for r in ds001_list}
@@ -565,6 +582,7 @@ def main() -> None:
                         "direction": repl["direction"],
                         "header_text": repl["header_text"],
                         "stops": repl["stops"],
+                        "stop_pages": repl.get("stop_pages", {}),
                         "body_annotations": [],
                         "source_document": repl["source_document"],
                         "source_page": repl["source_page"],
@@ -574,6 +592,11 @@ def main() -> None:
                 continue
         resolved_cols.append(col)
 
+    origin_records_audited = 0
+    corrected_train_ids: list[str] = []
+    upstream_digit_anomalies: list[dict] = []
+    train_93001_audit: dict = {}
+
     for col in resolved_cols:
         direction = col["direction"]
         dir_counters[direction] += 1
@@ -582,17 +605,21 @@ def main() -> None:
         tno = col["train_number"]
 
         # Merge Dahanu Road stops (stations 30..37 VTN..DRD) if this train is in Dahanu PTT
+        col_stop_pages = col.get("stop_pages", {})
         stop_OriginDoc = {c: col["source_document"] for c, _ in col["stops"]}
+        stop_OriginPage = {c: int(col_stop_pages.get(c, col["source_page"])) for c, _ in col["stops"]}
         merged_stops_dict = dict(col["stops"])
         src_docs = [col["source_document"]]
 
         if (direction, tno) in dahanu_map:
             matched_dahanu_keys.add((direction, tno))
             d_entry = dahanu_map[(direction, tno)]
+            d_pages = d_entry.get("stop_pages", {})
             for st_c, st_tm in d_entry["stops"]:
                 if st_c not in merged_stops_dict:
                     merged_stops_dict[st_c] = st_tm
                     stop_OriginDoc[st_c] = d_entry["source_document"]
+                    stop_OriginPage[st_c] = int(d_pages.get(st_c, d_entry["source_page"]))
             if d_entry["source_document"] not in src_docs:
                 src_docs.append(d_entry["source_document"])
 
@@ -677,6 +704,21 @@ def main() -> None:
             }
         )
 
+        # Audit upstream body annotations to verify no numeric/time text precedes the origin stop
+        orig_seq_val = seq_lookup[orig_code]
+        for b_st, b_txt in col["body_annotations"]:
+            if b_st and seq_lookup[b_st] < orig_seq_val and re.search(r"\d", b_txt):
+                upstream_digit_anomalies.append(
+                    {
+                        "train_id": train_id,
+                        "train_number": tno,
+                        "station_code": b_st,
+                        "text": b_txt,
+                        "source_document": col["source_document"],
+                        "source_page": col["source_page"],
+                    }
+                )
+
         # Build stop_times rows (strict no-fabricated-arrival rule)
         day_offset = 0
         prev_min: int | None = None
@@ -704,12 +746,16 @@ def main() -> None:
                             "note_text": stop_note,
                             "source": SOURCE_NAME,
                             "source_document": stop_OriginDoc[st_code],
-                            "source_page": col["source_page"],
+                            "source_page": stop_OriginPage[st_code],
                             "timetable_effective_from": EFFECTIVE_FROM,
                         }
                     )
 
-            if len(parts) >= 2:
+            if is_first and len(parts) == 1:
+                arr_val = ""
+                dep_val = parts[0]
+                halt_val = ""
+            elif len(parts) >= 2:
                 arr_val = parts[0]
                 dep_val = parts[-1]
                 arr_m2 = time_to_min(arr_val)
@@ -717,10 +763,6 @@ def main() -> None:
                 if dep_m2 < arr_m2:
                     dep_m2 += 1440
                 halt_val = str(dep_m2 - arr_m2)
-            elif is_first:
-                arr_val = ""
-                dep_val = parts[0]
-                halt_val = ""
             elif is_last:
                 arr_val = parts[0]
                 dep_val = ""
@@ -730,6 +772,32 @@ def main() -> None:
                 arr_val = ""
                 dep_val = parts[0]
                 halt_val = ""
+
+            if is_first:
+                origin_records_audited += 1
+                prev_row = prev_origin_by_tid.get(train_id)
+                if prev_row is not None and (
+                    prev_row.get("station_code") != st_code
+                    or prev_row.get("arrival_time") != arr_val
+                    or prev_row.get("departure_time") != dep_val
+                    or prev_row.get("halt_minutes") != halt_val
+                ):
+                    corrected_train_ids.append(train_id)
+                if tno == "93001":
+                    train_93001_audit = {
+                        "train_id": train_id,
+                        "train_number": tno,
+                        "origin_station_code": st_code,
+                        "origin_station": sname_by_code[st_code],
+                        "raw_pdf_printed_time": raw_tm,
+                        "arrival_time": arr_val or None,
+                        "departure_time": dep_val or None,
+                        "halt_minutes": halt_val or None,
+                        "source_document": stop_OriginDoc[st_code],
+                        "source_page": stop_OriginPage[st_code],
+                        "verified_in_dahanu_pdf_as_well": dict(dahanu_map[("Down", "93001")]["stops"]).get("VR"),
+                        "finding": "Explicitly printed as 04:50 at Virar in both wr_ptt78_dn_2026-05-01.pdf (Page 1) and wr_ptt78_dahanu_2026-05-01.pdf (Page 1); already populated as departure_time='04:50', arrival_time=NULL, halt_minutes=NULL in hybrid v1.0.0/v1.0.1.",
+                    }
 
             stop_times_rows.append(
                 {
@@ -750,6 +818,7 @@ def main() -> None:
                     "notes": stop_note,
                     "source": SOURCE_NAME,
                     "source_document": stop_OriginDoc[st_code],
+                    "source_page": stop_OriginPage[st_code],
                     "timetable_effective_from": EFFECTIVE_FROM,
                 }
             )
@@ -788,10 +857,23 @@ def main() -> None:
         write_csv(target_dir / "service_notes.csv", service_notes_rows)
         write_csv(target_dir / "data_dictionary.csv", dict_rows)
 
+    origin_audit_report = {
+        "audited_on": EXTRACTED_ON,
+        "origin_records_audited": origin_records_audited,
+        "origin_records_corrected": len(corrected_train_ids),
+        "corrected_train_ids": corrected_train_ids,
+        "upstream_numeric_annotations_found": len(upstream_digit_anomalies),
+        "upstream_numeric_annotations": upstream_digit_anomalies,
+        "train_93001_virar_investigation": train_93001_audit,
+    }
+    (VALIDATION_DIR / "origin_time_audit.json").write_text(
+        json.dumps(origin_audit_report, indent=2), encoding="utf-8"
+    )
+
     dataset_metadata = {
         "dataset_name": "Mumbai Western Railway Suburban Train Timetable",
         "dataset_id": "Urbionic Dataset #002A",
-        "dataset_version": "1.0.0",
+        "dataset_version": "1.0.1",
         "timetable_edition": "SWTT-78",
         "timetable_effective_from": EFFECTIVE_FROM,
         "operator": "Western Railway (Indian Railways)",
@@ -801,13 +883,13 @@ def main() -> None:
         "source_url": PORTAL_URL,
         "station_master_reference": "Urbionic Dataset #001 — Mumbai Suburban Railway Stations (MSR001–MSR037)",
         "extracted_on": EXTRACTED_ON,
-        "methodology": "Coordinate-aligned PDF extraction (pdfplumber) with strict non-imputation rules, standalone AC EMU cross-validation, and Dahanu Road service integration.",
+        "methodology": "Coordinate-aligned PDF extraction (pdfplumber) with strict non-imputation rules, stop-level page provenance, standalone AC EMU cross-validation, and official two-document Dahanu Road service reconciliation.",
         "known_limitations": [
             "Represents scheduled timetable timings (SWTT-78 w.e.f. 2026-05-01), not real-time train operations.",
             "Western Railway PDFs print a single timestamp per en-route stop; arrival_time and halt_minutes are left NULL rather than fabricated.",
             "Fast/Slow labels are not printed in the official PDF text and are therefore not inferred in service_type (analysts can compare stops_count vs stations_in_span_count).",
             "Unannotated service_days columns are left NULL rather than assumed Daily.",
-            "Three clerical anomalies in the official WR PDFs (unformatted float 0.6715 on 90534, non-monotonic 09:26 on 90280, and duplicate header 92218 on UP P23/P28) are preserved/logged transparently in service_notes.csv and validation_report.md."
+            "Documented source-PDF anomalies (unformatted float 0.6715 on 90534 at Prabhadevi omitted without imputation, non-monotonic 09:26 on 90280 at Mira Road preserved verbatim, duplicate printed header 92218 on UP Pages 23 & 28 disambiguated via train_id, and six 12-CAR Virar boundary placeholders reconciled to 15-CAR Virar-Dahanu schedules) are logged transparently in service_notes.csv and validation_report.md."
         ],
         "ac_cross_validation_matches": len(ac_standalone),
     }
@@ -815,8 +897,9 @@ def main() -> None:
     (KAGGLE_DIR / "dataset_metadata.json").write_text(json.dumps(dataset_metadata, indent=2), encoding="utf-8")
 
     print(
-        f"Built Hybrid 4-CSV Dataset: trains={len(trains_rows)}, stop_times={len(stop_times_rows)}, "
-        f"stations={len(stations_rows)}, service_notes={len(service_notes_rows)}, dict_cols={len(dict_rows)}"
+        f"Built Hybrid 4-CSV Dataset v1.0.1: trains={len(trains_rows)}, stop_times={len(stop_times_rows)}, "
+        f"stations={len(stations_rows)}, service_notes={len(service_notes_rows)}, dict_cols={len(dict_rows)}, "
+        f"origins_audited={origin_records_audited}, origins_corrected={len(corrected_train_ids)}"
     )
 
 

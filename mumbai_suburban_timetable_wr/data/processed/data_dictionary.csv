@@ -1,6 +1,6 @@
 column_name,dataset_file,data_type,description,example,nullable,source
-train_id,trains.csv,string,Unique stable service key across the 2026 WR timetable,WR_2026_DN_0001,False,Generated primary key
-train_number,trains.csv,string,Official 5-digit train number as printed in WR SWTT-78,93001,False,Western Railway SWTT-78 PDF
+train_id,trains.csv,string,Unique dataset-level primary key for each scheduled service column (disambiguates duplicate printed train_number headers such as 92218),WR_2026_DN_0001,False,Generated primary key
+train_number,trains.csv,string,Exact 5-digit (+ optional suffix) train number as printed in the official WR SWTT-78 PDF (never altered or suffixed),93001,False,Western Railway SWTT-78 PDF
 origin_station_code,trains.csv,string,CRIS station code of first scheduled stop,CCG,False,Dataset #001 + WR SWTT-78 PDF
 origin_station,trains.csv,string,Canonical name of originating station,Churchgate,False,Urbionic Dataset #001
 destination_station_code,trains.csv,string,CRIS station code of final scheduled stop,VR,False,Dataset #001 + WR SWTT-78 PDF
@@ -10,9 +10,9 @@ line,trains.csv,string,Suburban railway corridor name,Western,False,Urbionic Dat
 service_type,trains.csv,string,Explicitly stated EMU service category (no inferred Fast/Slow),AC EMU,False,Western Railway SWTT-78 PDF
 coach_type,trains.csv,string,Rolling stock air-conditioning class,AC (Mon-Fri) / Non-AC (Sat-Sun),False,Western Railway SWTT-78 PDF
 coach_count,trains.csv,integer,Number of cars in EMU rake when explicitly printed (12 or 15),15,True,Western Railway SWTT-78 PDF
-service_days,trains.csv,string,Explicitly printed day-of-week restriction; NULL if unannotated,NOT ON SUN ONLY,True,Western Railway SWTT-78 PDF
-stops_count,trains.csv,integer,Count of scheduled station stops on this service,22,False,Counted from stop_times.csv
-stations_in_span_count,trains.csv,integer,Total physical stations between origin and destination inclusive,22,False,Derived from stations.csv sequence
+service_days,trains.csv,string,"Explicitly printed day-of-week restriction from PDF (e.g., NOT ON SUN ONLY, NOT ON SUN & HOLIDAY); left NULL when no day restriction is printed (never inferred as Daily)",NOT ON SUN ONLY,True,Western Railway SWTT-78 PDF
+stops_count,trains.csv,integer,Factual count of scheduled passenger station stops emitted for this train_id in stop_times.csv,22,False,Counted from stop_times.csv
+stations_in_span_count,trains.csv,integer,Total physical Western Line stations between origin_station_code and destination_station_code inclusive (stops_count == stations_in_span_count indicates an all-stop run without inferring Fast/Slow labels),22,False,Derived from stations.csv sequence
 notes,trains.csv,string,Semicolon-separated verbatim annotations extracted for this service,15 CAR; NOT ON SUN ONLY,True,Western Railway SWTT-78 PDF
 source,trains.csv,string,Authoritative railway operator,Western Railway,False,Provenance metadata
 source_document,trains.csv,string,Exact raw PDF filename(s) in data/raw/wr_official_2026/,wr_ptt78_dn_2026-05-01.pdf,False,Provenance metadata
@@ -34,9 +34,10 @@ line,stop_times.csv,string,Western,Western,False,Urbionic Dataset #001
 service_type,stop_times.csv,string,Explicit service category from trains.csv,Suburban EMU,False,Western Railway SWTT-78 PDF
 coach_type,stop_times.csv,string,Explicit rolling stock class from trains.csv,Non-AC,False,Western Railway SWTT-78 PDF
 notes,stop_times.csv,string,Stop-specific source anomaly note if applicable,,True,Validator / PDF audit
-source,stop_times.csv,string,Western Railway,Western Railway,False,Provenance metadata
-source_document,stop_times.csv,string,Exact source PDF filename,wr_ptt78_dn_2026-05-01.pdf,False,Provenance metadata
-timetable_effective_from,stop_times.csv,date,2026-05-01,2026-05-01,False,Western Railway SWTT-78 PDF
+source,stop_times.csv,string,Authoritative railway operator (Western Railway),Western Railway,False,Provenance metadata
+source_document,stop_times.csv,string,Exact raw PDF filename from which this specific stop timestamp was extracted,wr_ptt78_dn_2026-05-01.pdf,False,Provenance metadata
+source_page,stop_times.csv,integer,Exact 1-based page number in source_document where this stop timestamp appears,1,False,Provenance metadata
+timetable_effective_from,stop_times.csv,date,Official timetable effective date (2026-05-01),2026-05-01,False,Western Railway SWTT-78 PDF
 station_id,stations.csv,string,Primary key MSR001-MSR037 from Urbionic Dataset #001,MSR001,False,Urbionic Dataset #001
 station_code,stations.csv,string,Official CRIS station code,CCG,False,Urbionic Dataset #001
 station_name,stations.csv,string,Station name in Dataset #001,Churchgate,False,Urbionic Dataset #001

@@ -1,0 +1,153 @@
+{
+  "dataset": "Urbionic Dataset #002B \u2014 Mumbai Central Railway Suburban Train Timetable",
+  "operator": "Central Railway (Indian Railways \u2014 Mumbai Division)",
+  "portal_url": "https://cr.indianrailways.gov.in/offerings/schemes-and-services/preview/1122",
+  "archive_portal_url": "https://oldcr.indianrailways.gov.in/view_section.jsp?lang=0&id=0,5,2360",
+  "retrieved_on": "2026-12-01",
+  "documents": [
+    {
+      "filename": "cr_ptt_dn_main_2024-10-05.pdf",
+      "corridor": "Central Main Line",
+      "direction_scope": "Down",
+      "role": "Primary Timetable",
+      "timetable_effective_from": "2024-10-05",
+      "title": "Central Railway Suburban Public Time Table \u2014 Down Main Line (ML'24)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1728294831372-SUB%20PTT%20DN%20ML'24.pdf",
+      "bytes": 516366,
+      "pages": 18,
+      "sha256": "b5d8d8648af1c828b35d20920dc72ffb70f911b85585b9db711fd01a52b63c95"
+    },
+    {
+      "filename": "cr_ptt_up_main_2024-10-05.pdf",
+      "corridor": "Central Main Line",
+      "direction_scope": "Up",
+      "role": "Primary Timetable",
+      "timetable_effective_from": "2024-10-05",
+      "title": "Central Railway Suburban Public Time Table \u2014 Up Main Line (ML'24)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1728294891897-SUB%20PTT%20UP%20ML'24.pdf",
+      "bytes": 529623,
+      "pages": 29,
+      "sha256": "68f5236a46352675c5f5067ac8c05614f982fa1c86b224eedb3af5e1c64ede2f"
+    },
+    {
+      "filename": "cr_ptt_dn_harbour_2026-05-01.pdf",
+      "corridor": "Harbour Line",
+      "direction_scope": "Down",
+      "role": "Primary Timetable",
+      "timetable_effective_from": "2026-05-01",
+      "title": "Central Railway Revised Harbour Line PTT \u2014 Down (w.e.f. 01.05.2026)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1777550323377-DN%20HB%20REVISED%20PTT%20WEF%2001.05.2026.pdf",
+      "bytes": 183173,
+      "pages": 18,
+      "sha256": "7774ae4aacc1d0ccf5d07ce10f557c37fdcac0550385f7e856d6c934d97a8a78"
+    },
+    {
+      "filename": "cr_ptt_up_harbour_2026-05-01.pdf",
+      "corridor": "Harbour Line",
+      "direction_scope": "Up",
+      "role": "Primary Timetable",
+      "timetable_effective_from": "2026-05-01",
+      "title": "Central Railway Revised Harbour Line PTT \u2014 Up (w.e.f. 01.05.2026)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1777550366723-UP%20HB%20REVISED%20PTT%20WEF%2001.05.2026.pdf",
+      "bytes": 271608,
+      "pages": 19,
+      "sha256": "a06d17e7c3173e1bebe51f9601a82abef427b8ba34b171ad9e86b577269e3664"
+    },
+    {
+      "filename": "cr_ptt_trans_harbour_2024-01-13.pdf",
+      "corridor": "Trans-Harbour Line",
+      "direction_scope": "Down & Up",
+      "role": "Primary Timetable",
+      "timetable_effective_from": "2024-01-13",
+      "title": "Central Railway Trans-Harbour Line PTT (w.e.f. 13.01.2024)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1781174782507-THB%20PTT%20wef%20%20%2013.01.2024.pdf",
+      "bytes": 294684,
+      "pages": 14,
+      "sha256": "e7aee5f9d2cfc55f09e9fc22f5e8ebb3f0fad08473e87b175db81d6789f89fee"
+    },
+    {
+      "filename": "cr_ptt_port_line_2025-12-15.pdf",
+      "corridor": "Port Line (Nerul/Belapur\u2013Uran)",
+      "direction_scope": "Down & Up",
+      "role": "Primary Timetable",
+      "timetable_effective_from": "2025-12-15",
+      "title": "Central Railway Port Line PTT (w.e.f. 15.12.2025)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1781160975368-PORT%20LINE%20PTT%20WEF%2015.12.2025.pdf",
+      "bytes": 158218,
+      "pages": 1,
+      "sha256": "b58b2d3f56881fef164b7bcba15e827af4d7ea16130fef52e88ce1beba8f31e8"
+    },
+    {
+      "filename": "cr_ptt_ac_main_2025-04-16.pdf",
+      "corridor": "Central Main Line",
+      "direction_scope": "Down & Up",
+      "role": "AC Cross-Validation / Supplement",
+      "timetable_effective_from": "2025-04-16",
+      "title": "Central Railway Suburban AC Services \u2014 Main Line (w.e.f. 16.04.2025)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1770378640224-Suburban%20AC%20Services%20wef%2016.04.2025.pdf",
+      "bytes": 230378,
+      "pages": 6,
+      "sha256": "405440ab710ba8ceffe4f0ff6fc0dc2142c51da2921dbfc9c0058efe4e8f0074"
+    },
+    {
+      "filename": "cr_ptt_ac_harbour_2026-05-01.pdf",
+      "corridor": "Harbour Line",
+      "direction_scope": "Down & Up",
+      "role": "AC Cross-Validation / Supplement",
+      "timetable_effective_from": "2026-05-01",
+      "title": "Central Railway AC Services on Harbour Line (w.e.f. 01.05.2026)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1777550442158-HB%20AC%20PTT%20WEF%2001.05.2026%20(1).pdf",
+      "bytes": 107037,
+      "pages": 4,
+      "sha256": "f8148949f167838c6c46933dbdf6a8913a9e64e45f844ec80411d6191d15fc4c"
+    },
+    {
+      "filename": "cr_ptt_main_15car_2026-08-15.pdf",
+      "corridor": "Central Main Line",
+      "direction_scope": "Down & Up",
+      "role": "15-Car Supplement / Cross-Validation",
+      "timetable_effective_from": "2026-08-15",
+      "title": "Central Railway Main Line 15-Car Suburban PTT (w.e.f. 15.08.2026)",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1786691264142-PTT%20OF%2015%20CAR%20TT%20ON%20MAINLINE%20WEF%2015%20AUG%2026.pdf",
+      "bytes": 407964,
+      "pages": 2,
+      "sha256": "15e93c4a214063a0e95275a91b43db78d8ff1beb316b109ffaffbcd1d48cd81c"
+    },
+    {
+      "filename": "cr_abbreviations.pdf",
+      "corridor": "All CR Corridors",
+      "direction_scope": "Reference",
+      "role": "Official Legend / Abbreviations",
+      "timetable_effective_from": null,
+      "title": "Central Railway Suburban Timetable Abbreviations",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1640859089146-ABBREVIATIONS.pdf",
+      "bytes": 522754,
+      "pages": 2,
+      "sha256": "61186b0db2c445c8b5e068efbcd2287b8df827934f97e3dd9245934e50772d9d"
+    },
+    {
+      "filename": "cr_sunday_holidays.pdf",
+      "corridor": "All CR Corridors",
+      "direction_scope": "Reference",
+      "role": "Official Sunday-Schedule Holiday Calendar",
+      "timetable_effective_from": null,
+      "title": "List of Holidays on Which Trains Will Run as per Sunday Schedule",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1763721416458-list%20of%20holidays%20for%20website.pdf",
+      "bytes": 77704,
+      "pages": 1,
+      "sha256": "22f2220419573626930e8591808a693bd9f240f018be95bc8a1044690c946958"
+    },
+    {
+      "filename": "cr_services_summary_2025-01-13.png",
+      "corridor": "All CR Corridors",
+      "direction_scope": "Reference",
+      "role": "Official Service Count Graphic",
+      "timetable_effective_from": "2025-01-13",
+      "title": "Suburban Services Handled by Central Railway",
+      "source_url": "https://oldcr.indianrailways.gov.in/cris//uploads/files/1736760185562-Trains%20handled%20by%20CR%2013.01.2025.png",
+      "bytes": 71714,
+      "pages": null,
+      "sha256": "eb1bdd18ebaf279db2644fa448b80ebdff843ba1586874d5223271f575eb7a1f"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "audited_on": "2026-11-30",
+  "origin_records_audited": 1302,
+  "origin_records_corrected": 0,
+  "corrected_train_ids": [],
+  "upstream_numeric_annotations_found": 0,
+  "upstream_numeric_annotations": [],
+  "train_93001_virar_investigation": {
+    "train_id": "WR_2026_DN_0001",
+    "train_number": "93001",
+    "origin_station_code": "VR",
+    "origin_station": "Virar",
+    "raw_pdf_printed_time": "04:50",
+    "arrival_time": null,
+    "departure_time": "04:50",
+    "halt_minutes": null,
+    "source_document": "wr_ptt78_dn_2026-05-01.pdf",
+    "source_page": 1,
+    "verified_in_dahanu_pdf_as_well": "04:50",
+    "finding": "Explicitly printed as 04:50 at Virar in both wr_ptt78_dn_2026-05-01.pdf (Page 1) and wr_ptt78_dahanu_2026-05-01.pdf (Page 1); already populated as departure_time='04:50', arrival_time=NULL, halt_minutes=NULL in hybrid v1.0.0/v1.0.1."
+  }
+}
