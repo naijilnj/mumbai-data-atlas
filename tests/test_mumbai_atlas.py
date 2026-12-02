@@ -1,4 +1,4 @@
-"""Comprehensive pytest suite for the `mumbai_atlas` Python library (v0.2.0)."""
+"""Comprehensive pytest suite for the `mumbai_atlas` Python library (v0.3.0)."""
 
 from __future__ import annotations
 
@@ -28,11 +28,11 @@ import mumbai_atlas.loaders as loaders_mod
 
 
 def test_package_exports_and_version() -> None:
-    assert mumbai_atlas.__version__ == "0.2.0"
+    assert mumbai_atlas.__version__ == "0.3.0"
     atlas = MumbaiAtlas()
     assert atlas.railways() == ("western", "central")
     ds_df = atlas.datasets()
-    assert set(ds_df["key"]) == {"stations", "wr_timetable", "cr_timetable"}
+    assert set(ds_df["key"]) == {"stations", "wr_timetable", "cr_timetable", "interchanges"}
     assert bool(ds_df["available"].all()) is True
 
 
@@ -172,8 +172,8 @@ def test_packaged_bundle_extraction_caching_and_data_parity(tmp_path: Path) -> N
     assert atlas_bundle.data_source == "packaged_bundle"
     info = atlas_bundle.bundle_info()
     assert info is not None
-    assert info["bundle_version"] == "0.2.0"
-    assert info["file_count"] == 16
+    assert info["bundle_version"] == "0.3.0"
+    assert info["file_count"] == 23
     assert (atlas_bundle.data_root / VERIFIED_MARKER).is_file()
 
     # Exact parity against local repo datasets
@@ -182,6 +182,8 @@ def test_packaged_bundle_extraction_caching_and_data_parity(tmp_path: Path) -> N
     assert len(atlas_bundle.stations()) == len(atlas_local.stations()) == 133
     assert len(atlas_bundle.trains(railway="western")) == len(atlas_local.trains(railway="western")) == 1302
     assert len(atlas_bundle.trains(railway="central")) == len(atlas_local.trains(railway="central")) == 1818
+    assert len(atlas_bundle.interchanges()) == len(atlas_local.interchanges()) == 48
+    assert len(atlas_bundle.interchange_connections()) == len(atlas_local.interchange_connections()) == 113
     assert atlas_bundle.railway("western").schedule("93001").equals(
         atlas_local.railway("western").schedule("93001")
     )
@@ -226,24 +228,24 @@ def test_bundle_compatibility_and_integrity_failures(tmp_path: Path) -> None:
     manifest = load_packaged_manifest()
 
     # Compatible version passes
-    validate_bundle_compatibility(manifest, "0.2.0")
-    validate_bundle_compatibility(manifest, "0.2.5")
+    validate_bundle_compatibility(manifest, "0.3.0")
+    validate_bundle_compatibility(manifest, "0.3.5")
 
     # Out-of-range library versions fail cleanly
     with pytest.raises(IncompatibleBundleError, match="requires mumbai-atlas"):
-        validate_bundle_compatibility(manifest, "0.1.0")
+        validate_bundle_compatibility(manifest, "0.2.0")
     with pytest.raises(IncompatibleBundleError, match="requires mumbai-atlas"):
-        validate_bundle_compatibility(manifest, "0.3.0")
+        validate_bundle_compatibility(manifest, "0.4.0")
 
     # Unsupported schema_version fails cleanly
     bad_schema = dict(manifest, schema_version=99)
     with pytest.raises(IncompatibleBundleError, match="schema_version"):
-        validate_bundle_compatibility(bad_schema, "0.2.0")
+        validate_bundle_compatibility(bad_schema, "0.3.0")
 
     # Archive SHA-256 tamper fails cleanly
     with pytest.raises(IncompatibleBundleError, match="SHA-256 mismatch"):
         materialize_bundle(
-            library_version="0.2.0",
+            library_version="0.3.0",
             cache_dir=tmp_path / "tamper_cache",
             manifest=manifest,
             archive_bytes=b"corrupted-zip-bytes",
@@ -350,3 +352,39 @@ def test_gtfs_export_unified_directory_and_single_railway_zip(tmp_path: Path) ->
     assert wr_zip.is_file()
     with zipfile.ZipFile(wr_zip, "r") as zf:
         assert expected_files == set(zf.namelist())
+
+
+def test_interchanges_dataset_003_api() -> None:
+    atlas = MumbaiAtlas()
+
+    nets = atlas.networks()
+    assert len(nets) == 18
+    assert len(atlas.networks(mode="metro")) == 11
+    assert len(atlas.networks(status="temporarily_suspended")) == 1
+
+    hubs = atlas.interchanges()
+    assert len(hubs) == 48
+    assert len(atlas.interchanges(operational_only=True)) == 41
+    assert len(atlas.interchanges(interchange_class="both")) == 8
+    assert len(atlas.interchanges(municipality="Thane")) == 3
+
+    conns = atlas.interchange_connections()
+    assert len(conns) == 113
+    dadar_conns = atlas.interchange_connections(interchange="Dadar")
+    assert set(dadar_conns["network_id"]) == {"NET_WR_SUB", "NET_CR_MAIN", "NET_MM_L3"}
+    ddr_conns = atlas.interchange_connections(station="DDR")
+    assert len(ddr_conns) == 1
+    assert ddr_conns.iloc[0]["external_station_id"] == "MSR009"
+
+    mono_conns = atlas.interchange_connections(mode="monorail")
+    assert len(mono_conns) == 3
+    assert (mono_conns["status"] == "temporarily_suspended").all()
+
+    excluded = atlas.excluded_interchange_candidates()
+    assert len(excluded) == 9
+
+    # Verify all 72 suburban_rail connections link cleanly to Dataset #001 stations
+    valid_sids = set(atlas.stations()["station_id"])
+    sub_conns = atlas.interchange_connections(mode="suburban_rail")
+    assert len(sub_conns) == 72
+    assert set(sub_conns["external_station_id"]).issubset(valid_sids)

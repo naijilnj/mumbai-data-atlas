@@ -20,7 +20,7 @@ from .railway import Railway
 from .registry import DatasetRegistry
 from .routing import plan_route
 
-LIBRARY_VERSION = "0.2.0"
+LIBRARY_VERSION = "0.3.0"
 
 
 class MumbaiAtlas:
@@ -132,6 +132,113 @@ class MumbaiAtlas:
         if line is not None:
             df = df[df["line"].str.lower() == line.strip().lower()]
         return df.reset_index(drop=True)
+
+    def networks(
+        self,
+        *,
+        mode: str | None = None,
+        status: str | None = None,
+    ) -> pd.DataFrame:
+        """Return the Mumbai transit networks registry from Dataset #003."""
+        spec = self._registry.datasets["interchanges"]
+        rel_path = f"{spec.relative_dir}/{spec.primary_files['networks']}"
+        df = self._loader.load_csv(rel_path)
+        if mode is not None:
+            df = df[df["mode"].str.lower() == mode.strip().lower()]
+        if status is not None:
+            df = df[df["network_status"].str.lower() == status.strip().lower()]
+        return df.reset_index(drop=True)
+
+    def interchanges(
+        self,
+        *,
+        interchange_class: str | None = None,
+        status: str | None = None,
+        municipality: str | None = None,
+        operational_only: bool = False,
+    ) -> pd.DataFrame:
+        """Return physical transit interchange hubs from Dataset #003.
+
+        Parameters
+        ----------
+        interchange_class : str, optional
+            Filter by `'mode'`, `'network'`, or `'both'`.
+        status : str, optional
+            Filter by `hub_status` (`'operational'`, `'partial_operational'`, `'under_construction'`).
+        municipality : str, optional
+            Case-insensitive municipality filter (e.g. `'Mumbai'`, `'Thane'`, `'Navi Mumbai'`).
+        operational_only : bool, default False
+            If True, keep only hubs with active cross-network/mode transfers (`operational` or `partial_operational`).
+        """
+        spec = self._registry.datasets["interchanges"]
+        rel_path = f"{spec.relative_dir}/{spec.primary_files['interchanges']}"
+        df = self._loader.load_csv(rel_path)
+        if interchange_class is not None:
+            df = df[df["interchange_class"].str.lower() == interchange_class.strip().lower()]
+        if status is not None:
+            df = df[df["hub_status"].str.lower() == status.strip().lower()]
+        if municipality is not None:
+            df = df[df["municipality"].str.lower() == municipality.strip().lower()]
+        if operational_only:
+            df = df[df["hub_status"].isin(["operational", "partial_operational"])]
+        return df.reset_index(drop=True)
+
+    def interchange_connections(
+        self,
+        *,
+        interchange: str | None = None,
+        network_id: str | None = None,
+        mode: str | None = None,
+        status: str | None = None,
+        station: str | None = None,
+    ) -> pd.DataFrame:
+        """Return hub-to-network participation records from Dataset #003.
+
+        Parameters
+        ----------
+        interchange : str, optional
+            Matches `interchange_id` (e.g. `'MTI007'`) or case-insensitive `canonical_name` (e.g. `'Dadar'`).
+        network_id : str, optional
+            Filter by network ID (e.g. `'NET_MM_L3'`, `'NET_WR_SUB'`).
+        mode : str, optional
+            Filter by transport mode (`'suburban_rail'`, `'metro'`, `'monorail'`).
+        status : str, optional
+            Filter by connection status (`'operational'`, `'temporarily_suspended'`, `'under_construction'`).
+        station : str, optional
+            Matches Dataset #001 `external_station_id` (e.g. `'MSR009'`) or `external_station_code` (e.g. `'DDR'`).
+        """
+        spec = self._registry.datasets["interchanges"]
+        rel_path = f"{spec.relative_dir}/{spec.primary_files['connections']}"
+        df = self._loader.load_csv(rel_path)
+        if interchange is not None:
+            needle = interchange.strip().lower()
+            hubs = self.interchanges()
+            matched_ids = set(
+                hubs.loc[
+                    (hubs["interchange_id"].str.lower() == needle)
+                    | (hubs["canonical_name"].str.lower() == needle),
+                    "interchange_id",
+                ]
+            )
+            df = df[df["interchange_id"].isin(matched_ids)]
+        if network_id is not None:
+            df = df[df["network_id"].str.lower() == network_id.strip().lower()]
+        if mode is not None:
+            df = df[df["mode"].str.lower() == mode.strip().lower()]
+        if status is not None:
+            df = df[df["status"].str.lower() == status.strip().lower()]
+        if station is not None:
+            s_needle = station.strip().lower()
+            sid_col = df["external_station_id"].fillna("").astype(str).str.lower()
+            code_col = df["external_station_code"].fillna("").astype(str).str.lower()
+            df = df[(sid_col == s_needle) | (code_col == s_needle)]
+        return df.reset_index(drop=True)
+
+    def excluded_interchange_candidates(self) -> pd.DataFrame:
+        """Return the audit table of excluded proximity/branch candidates from Dataset #003."""
+        spec = self._registry.datasets["interchanges"]
+        rel_path = f"{spec.relative_dir}/{spec.primary_files['excluded_candidates']}"
+        return self._loader.load_csv(rel_path).reset_index(drop=True)
 
     def railway(self, name: str) -> Railway:
         """Return a scoped `Railway` interface for `'western'` or `'central'`.

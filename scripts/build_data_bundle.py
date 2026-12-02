@@ -1,7 +1,7 @@
 """Build deterministic, versioned data bundle for `mumbai_atlas` standalone distribution.
 
-Packages untouched copies of the validated Dataset #001, #002A, and #002B CSVs
-and metadata JSONs into `src/mumbai_atlas/_data/mumbai_atlas_bundle_v0.2.0.zip`
+Packages untouched copies of the validated Dataset #001, #002A, #002B, and #003 CSVs
+and metadata JSONs into `src/mumbai_atlas/_data/mumbai_atlas_bundle_v0.3.0.zip`
 alongside a SHA-256 verified `bundle_manifest.json`.
 """
 
@@ -15,11 +15,11 @@ import zipfile
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO_ROOT / "src" / "mumbai_atlas" / "_data"
 
-BUNDLE_VERSION = "0.2.0"
-MIN_LIBRARY_VERSION = "0.2.0"
-MAX_LIBRARY_VERSION_EXCLUSIVE = "0.3.0"
+BUNDLE_VERSION = "0.3.0"
+MIN_LIBRARY_VERSION = "0.3.0"
+MAX_LIBRARY_VERSION_EXCLUSIVE = "0.4.0"
 ARCHIVE_FILENAME = f"mumbai_atlas_bundle_v{BUNDLE_VERSION}.zip"
-FIXED_ZIP_DATETIME = (2026, 12, 1, 0, 0, 0)
+FIXED_ZIP_DATETIME = (2026, 12, 2, 0, 0, 0)
 
 BUNDLE_FILES: list[tuple[str, str]] = [
     ("stations", "mumbai_suburban/data/processed/mumbai_suburban_stations.csv"),
@@ -38,6 +38,13 @@ BUNDLE_FILES: list[tuple[str, str]] = [
     ("cr_timetable", "mumbai_suburban_timetable_cr/data/processed/data_dictionary.csv"),
     ("cr_timetable", "mumbai_suburban_timetable_cr/data/processed/dataset_metadata.json"),
     ("cr_timetable", "mumbai_suburban_timetable_cr/data/validation/validation_report.json"),
+    ("interchanges", "mumbai_transit_interchanges/data/processed/networks.csv"),
+    ("interchanges", "mumbai_transit_interchanges/data/processed/interchanges.csv"),
+    ("interchanges", "mumbai_transit_interchanges/data/processed/interchange_connections.csv"),
+    ("interchanges", "mumbai_transit_interchanges/data/processed/excluded_proximity_candidates.csv"),
+    ("interchanges", "mumbai_transit_interchanges/data/processed/data_dictionary.csv"),
+    ("interchanges", "mumbai_transit_interchanges/data/processed/source_manifest.json"),
+    ("interchanges", "mumbai_transit_interchanges/data/processed/validation_report.json"),
 ]
 
 
@@ -89,6 +96,7 @@ def build_bundle() -> dict:
             "stations": {"dataset_id": "Urbionic Dataset #001", "version": "1.0.0"},
             "wr_timetable": {"dataset_id": "Urbionic Dataset #002A", "version": "1.0.1"},
             "cr_timetable": {"dataset_id": "Urbionic Dataset #002B", "version": "1.0.0"},
+            "interchanges": {"dataset_id": "Urbionic Dataset #003", "version": "1.0.0"},
         },
         "files": file_entries,
     }

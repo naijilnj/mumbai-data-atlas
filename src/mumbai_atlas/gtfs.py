@@ -223,7 +223,7 @@ def export_gtfs_feed(
             "feed_lang": "en",
             "feed_start_date": feed_start_date,
             "feed_end_date": feed_end_date,
-            "feed_version": "0.2.0",
+            "feed_version": "0.3.0",
         }
     ]
 

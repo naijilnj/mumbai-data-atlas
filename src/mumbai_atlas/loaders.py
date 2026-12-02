@@ -58,7 +58,7 @@ def resolve_data_location(
     *,
     cache_dir: str | Path | None = None,
     source: DataSourceMode = "auto",
-    library_version: str = "0.2.0",
+    library_version: str = "0.3.0",
 ) -> tuple[Path, str, dict[str, Any] | None]:
     """Resolve the active Mumbai Atlas data directory, source label, and bundle manifest.
 

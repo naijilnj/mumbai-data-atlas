@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "bundle_version": "0.2.0",
-  "min_library_version": "0.2.0",
-  "max_library_version_exclusive": "0.3.0",
-  "archive_filename": "mumbai_atlas_bundle_v0.2.0.zip",
-  "archive_bytes": 457462,
-  "archive_sha256": "1ccf765aef715b62a0eeade35fcbc9f8efc86be60b28470504bcd9d68ccab306",
-  "uncompressed_bytes": 9130920,
-  "file_count": 16,
+  "bundle_version": "0.3.0",
+  "min_library_version": "0.3.0",
+  "max_library_version_exclusive": "0.4.0",
+  "archive_filename": "mumbai_atlas_bundle_v0.3.0.zip",
+  "archive_bytes": 471081,
+  "archive_sha256": "2f951c1caae611c36edb18b9abfaba703cc8ad310ae4434f604af54c599bdfe1",
+  "uncompressed_bytes": 9195118,
+  "file_count": 23,
   "datasets": {
     "stations": {
       "dataset_id": "Urbionic Dataset #001",
@@ -19,6 +19,10 @@
     },
     "cr_timetable": {
       "dataset_id": "Urbionic Dataset #002B",
+      "version": "1.0.0"
+    },
+    "interchanges": {
+      "dataset_id": "Urbionic Dataset #003",
       "version": "1.0.0"
     }
   },
@@ -118,6 +122,48 @@
       "path": "mumbai_suburban_timetable_cr/data/validation/validation_report.json",
       "bytes": 2580,
       "sha256": "813d6077474cc2521f028302a0794e8cd3b2066168320a2046fd6febe8f5a2d3"
+    },
+    {
+      "dataset_key": "interchanges",
+      "path": "mumbai_transit_interchanges/data/processed/networks.csv",
+      "bytes": 5374,
+      "sha256": "5c08a6118c8fc2a8b4f6f2c5dda527b96e8bbe791a49973fce12c92fba33d32b"
+    },
+    {
+      "dataset_key": "interchanges",
+      "path": "mumbai_transit_interchanges/data/processed/interchanges.csv",
+      "bytes": 8841,
+      "sha256": "13b93f2b3ee0f59a160c474f7074e4a5af06cc596bc18a2bbf9b140a2f4ede8e"
+    },
+    {
+      "dataset_key": "interchanges",
+      "path": "mumbai_transit_interchanges/data/processed/interchange_connections.csv",
+      "bytes": 38655,
+      "sha256": "bc95682d40914052404ae56b5b2bed078b975f550f71eabfd0bbcb16d4677131"
+    },
+    {
+      "dataset_key": "interchanges",
+      "path": "mumbai_transit_interchanges/data/processed/excluded_proximity_candidates.csv",
+      "bytes": 1993,
+      "sha256": "6af407e8084f37d96708921dddc278b7f8fe1446697634964324f6beab92258a"
+    },
+    {
+      "dataset_key": "interchanges",
+      "path": "mumbai_transit_interchanges/data/processed/data_dictionary.csv",
+      "bytes": 6426,
+      "sha256": "ea3079adbd34351324767f17cf48e20a1b9ce6f1efb610e27ba491a964b6a534"
+    },
+    {
+      "dataset_key": "interchanges",
+      "path": "mumbai_transit_interchanges/data/processed/source_manifest.json",
+      "bytes": 2070,
+      "sha256": "4d0723f13e29c9c9d7f0c0e61cff7190a914e7a35c2119c814d72a3ef99329bc"
+    },
+    {
+      "dataset_key": "interchanges",
+      "path": "mumbai_transit_interchanges/data/processed/validation_report.json",
+      "bytes": 839,
+      "sha256": "71b2ce765091d269fdba3f880b1c0248b780b9cae6c384e4a2be236a7c1d71aa"
     }
   ]
 }

@@ -6,7 +6,7 @@ Open, validated geospatial and urban mobility datasets, reproducible pipelines, 
 
 ---
 
-## Python Library (`mumbai_atlas` `v0.2.0`)
+## Python Library (`mumbai_atlas` `v0.3.0`)
 
 Install from PyPI (works out of the box and offline with a versioned, SHA-256-verified dataset bundle cached locally):
 
@@ -46,11 +46,16 @@ central.trains(corridor="Harbour")
 central.stations(interchange_only=True)
 central.schedule("98901")                     # Panvel <-> Goregaon through-service via Vadala Road
 
-# Headways, Direct Trains, Cross-Railway Routing & GTFS Export (v0.2.0)
+# Headways, Direct Trains, Cross-Railway Routing & GTFS Export
 atlas.headways("Bandra", start_time="08:00", end_time="10:00")
 atlas.direct_trains("CCG", "BVI", after="08:00")
 atlas.route("CCG", "CSMT", departure_time="09:00")  # Cross-railway via Dadar WR <-> CR bridge
 atlas.export_gtfs("./mumbai_gtfs.zip", as_zip=True)
+
+# Mumbai Transit Interchange Network (Dataset #003, v0.3.0)
+atlas.networks()                                    # 18 MMR transit networks
+atlas.interchanges(operational_only=True)           # 41 active interchange hubs (48 total)
+atlas.interchange_connections(interchange="Dadar")  # WR + CR Main + Metro Line 3
 ```
 
 Run the included example script:

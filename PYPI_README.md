@@ -12,7 +12,7 @@ Mumbai Atlas is a project under **Urbionic**, created and maintained by **Naijil
 pip install mumbai-atlas
 ```
 
-Starting in **`v0.2.0`**, `mumbai-atlas` ships with an explicitly versioned, SHA-256-verified dataset bundle (`~447 KB` compressed) covering Datasets `#001`, `#002A`, and `#002B`. It works **out of the box and completely offline** after `pip install mumbai-atlas` without cloning the repository or setting environment variables. On first use, the bundle is verified and extracted once into your local user cache (`MUMBAI_ATLAS_CACHE_DIR` or OS cache directory).
+Starting in **`v0.2.0`** (and updated in **`v0.3.0`** with Dataset `#003`), `mumbai-atlas` ships with an explicitly versioned, SHA-256-verified dataset bundle covering Datasets `#001`, `#002A`, `#002B`, and `#003`. It works **out of the box and completely offline** after `pip install mumbai-atlas` without cloning the repository or setting environment variables. On first use, the bundle is verified and extracted once into your local user cache (`MUMBAI_ATLAS_CACHE_DIR` or OS cache directory).
 
 Local repository checkouts and `MUMBAI_ATLAS_DATA_DIR` overrides remain fully supported (`MumbaiAtlas(data_root=...)` or `MumbaiAtlas(source="local" | "bundle" | "auto")`).
 
@@ -45,11 +45,16 @@ central.trains(corridor="Harbour")
 central.stations(interchange_only=True)
 central.schedule("98901")                     # Panvel <-> Goregaon through-service via Vadala Road
 
-# Headways, Direct Trains, Multimodal Routing & GTFS Export (v0.2.0)
+# Headways, Direct Trains, Multimodal Routing & GTFS Export
 atlas.headways("Bandra", start_time="08:00", end_time="10:00")
 atlas.direct_trains("CCG", "BVI", after="08:00")
 atlas.route("CCG", "CSMT", departure_time="09:00")  # Cross-railway via Dadar WR <-> CR bridge
 atlas.export_gtfs("./mumbai_gtfs.zip", as_zip=True)
+
+# Mumbai Transit Interchange Network (Dataset #003, v0.3.0)
+atlas.networks()                                    # 18 MMR transit networks (Rail, Metro, Monorail)
+atlas.interchanges(operational_only=True)           # 41 active interchange hubs (48 total tracked)
+atlas.interchange_connections(interchange="Dadar")  # WR + CR Main + Metro Line 3 connections
 ```
 
 ---
@@ -68,7 +73,7 @@ You can also force the packaged bundle explicitly:
 ```python
 atlas = MumbaiAtlas(source="bundle")
 print(atlas.data_source)      # 'packaged_bundle'
-print(atlas.bundle_info()["bundle_version"])  # '0.2.0'
+print(atlas.bundle_info()["bundle_version"])  # '0.3.0'
 ```
 
 ---
@@ -85,6 +90,7 @@ print(atlas.bundle_info()["bundle_version"])  # '0.2.0'
   - `.direct_trains(origin, destination, ...)` - Direct 0-transfer trains across WR and/or CR
   - `.route(origin, destination, departure_time="08:00", max_transfers=1)` - Earliest-arrival 0/1-transfer routing across WR and CR (including shared hubs and Dadar `DDR <-> DR` bridge)
   - `.export_gtfs(output_path, railways=None, as_zip=False)` - Standards-compliant GTFS Static export (`agency.txt`, `stops.txt`, `routes.txt`, `calendar.txt`, `trips.txt`, `stop_times.txt`, `feed_info.txt`)
+  - `.networks(mode=None, status=None)` / `.interchanges(...)` / `.interchange_connections(...)` / `.excluded_interchange_candidates()` - Mumbai Transit Interchange Network (`Dataset #003`, 18 networks, 48 hubs, 113 connections)
   - `.datasets()` / `.railways()` / `.bundle_info()` / `.data_source`
 
 - **`Railway` (`atlas.railway("western")` / `atlas.railway("central")`)**
@@ -94,11 +100,12 @@ print(atlas.bundle_info()["bundle_version"])  # '0.2.0'
 
 ---
 
-## Supported Datasets (`v0.2.0` Bundle)
+## Supported Datasets (`v0.3.0` Bundle)
 
 - **Dataset `#001` (`v1.0.0`):** Mumbai Suburban Railway Stations - 133 stations across 6 corridors (Western, Central, Harbour, Trans-Harbour, Nerul-Uran, Vasai-Diva-Panvel)
 - **Dataset `#002A` (`v1.0.1`):** Western Railway Suburban Train Timetable 2026 (`SWTT-78`) - 1,302 trains, 20,751 stops, 37 stations, 1,648 verbatim notes
 - **Dataset `#002B` (`v1.0.0`):** Central Railway Suburban Train Timetable 2026 - 1,818 trains across Main, Harbour, Trans-Harbour & Port Lines, 32,094 stops, 97 stations, 596 verbatim notes
+- **Dataset `#003` (`v1.0.0`):** Mumbai Transit Interchange Network (2026) - 18 transit networks, 48 physical interchange hubs, 113 connections (72/72 suburban rail FKs matched to Dataset `#001`), and 9 documented excluded proximity candidates
 
 All timetable datasets follow strict archival non-imputation rules (zero fabricated arrival/halt times, zero inferred Fast/Slow or Daily labels, and 100% stop-level PDF document and page provenance).
 

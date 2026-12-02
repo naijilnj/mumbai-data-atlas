@@ -79,6 +79,22 @@ DEFAULT_DATASETS: dict[str, DatasetSpec] = {
         metadata_file="mumbai_suburban_timetable_cr/data/processed/dataset_metadata.json",
         validation_file="mumbai_suburban_timetable_cr/data/validation/validation_report.json",
     ),
+    "interchanges": DatasetSpec(
+        key="interchanges",
+        dataset_id="Urbionic Dataset #003",
+        title="Mumbai Transit Interchange Network (2026)",
+        domain="multimodal_interchange",
+        relative_dir="mumbai_transit_interchanges/data/processed",
+        primary_files={
+            "networks": "networks.csv",
+            "interchanges": "interchanges.csv",
+            "connections": "interchange_connections.csv",
+            "excluded_candidates": "excluded_proximity_candidates.csv",
+            "data_dictionary": "data_dictionary.csv",
+        },
+        metadata_file="mumbai_transit_interchanges/data/processed/source_manifest.json",
+        validation_file="mumbai_transit_interchanges/data/processed/validation_report.json",
+    ),
 }
 
 DEFAULT_RAILWAYS: dict[str, RailwaySpec] = {
