@@ -1,0 +1,19 @@
+{
+  "title": "Mumbai Transit Interchange Network Dataset (2026)",
+  "id": "naijilaji/mumbai-transit-interchange-network-dataset",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "mumbai",
+    "public transport",
+    "railways",
+    "metro",
+    "interchange",
+    "urban mobility",
+    "india"
+  ],
+  "subtitle": "Normalized relational dataset of 48 Mumbai transit interchange hubs and 113 network connections across Suburban Rail, Metro, and Monorail (Dec 2026)"
+}

@@ -1,0 +1,10 @@
+candidate_pair,exclusion_reason,details,last_verified_date
+"Matunga Road (WR, MSR010) vs Matunga (CR, MSR046)",street_proximity_only,Approximately 450 m apart on city streets with no dedicated railway foot overbridge or official interchange designation.,2026-12-02
+"Lower Parel (WR, MSR007) vs Currey Road (CR, MSR043)",street_proximity_only,Nearby stations on parallel corridors without a direct integrated railway transfer bridge.,2026-12-02
+"Bandra Colony (Metro Line 3) vs Bandra (WR/Harbour, MSR012)",street_proximity_only,Located on the Western Express Highway corridor rather than directly integrated into Bandra railway station.,2026-12-02
+"Belpada (Navi Mumbai Metro L1) vs Kharghar (CR Harbour, MSR107)",unverified_official_interchange,"Close proximity along Sion-Panvel Highway, but Belapur Terminal is the primary documented rail-metro interchange.",2026-12-02
+"Pethali-Taloja (Navi Mumbai Metro L1) vs Taloja Panchnand (CR VDP, MSR131)",unverified_official_interchange,Proximity noted in secondary coverage without formal shared-concourse or FOB interchange documentation.,2026-12-02
+Turbhe (MSR116) / Targhar (MSR117) intra-corridor splits,intra_network_branch_junction,"Branch junctions within a single network_id (Trans-Harbour and Port Line respectively), not cross-network or cross-mode interchanges.",2026-12-02
+"Borivali (WR, MSR022) rare Harbour train 91491",non_regular_corridor_service,Only 1 exceptional daily Harbour run (91491) terminates at Borivali in Dataset #002B; regular Harbour corridor terminates at Goregaon.,2026-12-02
+"Teen Hath Naka (Metro Line 4) vs Thane (CR Main/Trans-Harbour, MSR056)",street_proximity_only,Approximately 2.5 km apart along LBS Marg / Eastern Express Highway without direct pedestrian interchange infrastructure.,2026-12-02
+Mumbai BKC High Speed Rail Terminus (MAHSR) at BKC,out_of_scope_intercity_mode,National intercity high-speed rail project deferred from v1.0.0 urban/suburban MMR transit interchange scope.,2026-12-02

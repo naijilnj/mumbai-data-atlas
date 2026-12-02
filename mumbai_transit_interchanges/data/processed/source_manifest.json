@@ -1,0 +1,65 @@
+{
+  "dataset_id": "mumbai_transit_interchanges",
+  "dataset_number": "#003",
+  "version": "1.0.0",
+  "as_of_date": "2026-12-02",
+  "upstream_dependencies": [
+    {
+      "dataset": "mumbai_suburban (#001)",
+      "file": "mumbai_suburban/data/processed/mumbai_suburban_stations.csv",
+      "sha256": "7b6687c89cc7fac0cf0af625eb6a69e905f52e4495b84bf94781210235b2574e"
+    }
+  ],
+  "generated_files": {
+    "networks.csv": {
+      "rows": 18,
+      "sha256": "5c08a6118c8fc2a8b4f6f2c5dda527b96e8bbe791a49973fce12c92fba33d32b"
+    },
+    "interchanges.csv": {
+      "rows": 48,
+      "sha256": "13b93f2b3ee0f59a160c474f7074e4a5af06cc596bc18a2bbf9b140a2f4ede8e"
+    },
+    "interchange_connections.csv": {
+      "rows": 113,
+      "sha256": "bc95682d40914052404ae56b5b2bed078b975f550f71eabfd0bbcb16d4677131"
+    },
+    "excluded_proximity_candidates.csv": {
+      "rows": 9,
+      "sha256": "6af407e8084f37d96708921dddc278b7f8fe1446697634964324f6beab92258a"
+    },
+    "data_dictionary.csv": {
+      "rows": 50,
+      "sha256": "ea3079adbd34351324767f17cf48e20a1b9ce6f1efb610e27ba491a964b6a534"
+    }
+  },
+  "authoritative_sources": [
+    {
+      "authority": "Indian Railways (Western Railway)",
+      "url": "https://wr.indianrailways.gov.in/"
+    },
+    {
+      "authority": "Indian Railways (Central Railway)",
+      "url": "https://oldcr.indianrailways.gov.in/view_section.jsp?lang=0&id=0,5,2360"
+    },
+    {
+      "authority": "MRVC",
+      "url": "https://mrvc.indianrailways.gov.in/"
+    },
+    {
+      "authority": "MMRDA (Metro Lines 1, 2A, 2B, 4, 5, 6, 7, 7A, 9 & Monorail)",
+      "url": "https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-1/overview"
+    },
+    {
+      "authority": "MMMOCL",
+      "url": "https://www.mmmocl.co.in/"
+    },
+    {
+      "authority": "MMRCL (Metro Line 3 Aqua Line)",
+      "url": "https://www.mmrcl.com/"
+    },
+    {
+      "authority": "CIDCO / Maha Metro (Navi Mumbai Metro Line 1)",
+      "url": "https://cidco.maharashtra.gov.in/"
+    }
+  ]
+}

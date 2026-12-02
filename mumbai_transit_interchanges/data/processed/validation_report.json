@@ -1,0 +1,35 @@
+{
+  "dataset_id": "mumbai_transit_interchanges",
+  "dataset_number": "#003",
+  "version": "1.0.0",
+  "validation_status": "PASS",
+  "error_count": 0,
+  "errors": [],
+  "summary": {
+    "networks_total": 18,
+    "interchanges_total": 48,
+    "connections_total": 113,
+    "excluded_proximity_candidates_total": 9,
+    "suburban_rail_fk_verified": 72,
+    "interchanges_by_class": {
+      "mode": 10,
+      "both": 8,
+      "network": 30
+    },
+    "interchanges_by_status": {
+      "operational": 34,
+      "partial_operational": 7,
+      "under_construction": 7
+    },
+    "connections_by_mode": {
+      "suburban_rail": 72,
+      "metro": 38,
+      "monorail": 3
+    },
+    "connections_by_status": {
+      "operational": 97,
+      "temporarily_suspended": 3,
+      "under_construction": 13
+    }
+  }
+}

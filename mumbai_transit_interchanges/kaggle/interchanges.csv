@@ -1,0 +1,49 @@
+interchange_id,canonical_name,display_name,interchange_class,location_type,latitude,longitude,municipality,district,hub_status,operational_modes_count,operational_networks_count,total_connections_count,last_verified_date,notes
+MTI001,Churchgate,Churchgate (WR / Metro Line 3),mode,underground_surface_hub,18.935480,72.827174,Mumbai,Mumbai City,operational,2,2,2,2026-12-02,
+MTI002,CSMT,Chhatrapati Shivaji Maharaj Terminus (CR Main / Harbour / Metro Line 3),both,underground_surface_hub,18.940493,72.835786,Mumbai,Mumbai City,operational,2,3,3,2026-12-02,
+MTI003,Grant Road,Grant Road (WR / Metro Line 3),mode,underground_surface_hub,18.963355,72.815826,Mumbai,Mumbai City,operational,2,2,2,2026-12-02,
+MTI004,Mumbai Central,Mumbai Central (WR / Metro Line 3),mode,underground_surface_hub,18.969586,72.819315,Mumbai,Mumbai City,operational,2,2,2,2026-12-02,
+MTI005,Mahalaxmi - Jacob Circle,Mahalaxmi / Sant Gadge Maharaj Chowk (WR / Metro Line 3 / Monorail),mode,multimodal_precinct,18.982520,72.824220,Mumbai,Mumbai City,partial_operational,2,2,3,2026-12-02,
+MTI006,Prabhadevi - Parel,Prabhadevi - Parel (WR / CR Main),network,fob_connected_pair,19.007472,72.835897,Mumbai,Mumbai City,operational,1,2,2,2026-12-02,Cross-zone WR/CR FOB interchange pair.
+MTI007,Dadar,Dadar (WR / CR Main / Metro Line 3),both,multimodal_precinct,19.019227,72.842848,Mumbai,Mumbai City,operational,2,3,3,2026-12-02,Primary Mumbai rail-to-rail and rail-to-metro hub.
+MTI008,Masjid,Masjid (CR Main / Harbour),network,shared_station_complex,18.952295,72.838177,Mumbai,Mumbai City,operational,1,2,2,2026-12-02,
+MTI009,Sandhurst Road,Sandhurst Road (CR Main / Harbour),network,shared_station_complex,18.960924,72.839372,Mumbai,Mumbai City,operational,1,2,2,2026-12-02,
+MTI010,Vadala Road,Vadala Road / Wadala (CR Harbour / Monorail / Metro Line 4),mode,multimodal_precinct,19.016136,72.858913,Mumbai,Mumbai City,partial_operational,1,1,3,2026-12-02,
+MTI011,Kurla,Kurla (CR Main / Harbour / Metro Line 2B),both,multimodal_precinct,19.065280,72.879380,Mumbai,Mumbai Suburban,partial_operational,1,2,3,2026-12-02,
+MTI012,Mahim Junction,Mahim Junction (WR / Harbour),network,shared_station_complex,19.040663,72.846604,Mumbai,Mumbai City,operational,1,2,2,2026-12-02,
+MTI013,Bandra,Bandra (WR / Harbour / Metro),both,multimodal_precinct,19.054979,72.840220,Mumbai,Mumbai Suburban,partial_operational,1,2,3,2026-12-02,
+MTI014,Khar Road,Khar Road (WR / Harbour),network,shared_station_complex,19.068241,72.840041,Mumbai,Mumbai Suburban,operational,1,2,2,2026-12-02,
+MTI015,Santacruz,Santacruz (WR / Harbour / Metro),both,multimodal_precinct,19.081522,72.841757,Mumbai,Mumbai Suburban,operational,2,3,3,2026-12-02,
+MTI016,Vile Parle,Vile Parle (WR / Harbour),network,shared_station_complex,19.099910,72.844004,Mumbai,Mumbai Suburban,operational,1,2,2,2026-12-02,
+MTI017,Andheri,Andheri (WR / Harbour / Metro),both,multimodal_precinct,19.119698,72.846420,Mumbai,Mumbai Suburban,operational,2,3,3,2026-12-02,
+MTI018,Jogeshwari,Jogeshwari (WR / Harbour / Metro),both,multimodal_precinct,19.141154,72.849421,Mumbai,Mumbai Suburban,partial_operational,1,2,3,2026-12-02,
+MTI019,Ram Mandir,Ram Mandir (WR / Harbour),network,shared_station_complex,19.151023,72.850147,Mumbai,Mumbai Suburban,operational,1,2,2,2026-12-02,
+MTI020,Goregaon,Goregaon (WR / Harbour),network,shared_station_complex,19.164869,72.849549,Mumbai,Mumbai Suburban,operational,1,2,2,2026-12-02,
+MTI021,Ghatkopar,Ghatkopar (CR Main / Metro Line 1),mode,fob_connected_pair,19.085693,72.908367,Mumbai,Mumbai Suburban,operational,2,2,2,2026-12-02,
+MTI022,Kanjurmarg,Kanjurmarg (CR Main / Metro Line 6),mode,multimodal_precinct,19.128653,72.928039,Mumbai,Mumbai Suburban,under_construction,1,1,2,2026-12-02,
+MTI023,Chembur,Chembur (CR Harbour / Metro Line 2B / Monorail),mode,multimodal_precinct,19.062632,72.901140,Mumbai,Mumbai Suburban,partial_operational,2,2,3,2026-12-02,
+MTI024,Mankhurd,Mankhurd (CR Harbour / Metro Line 2B),mode,multimodal_precinct,19.048209,72.931714,Mumbai,Mumbai Suburban,operational,2,2,2,2026-12-02,
+MTI025,Thane,Thane (CR Main / Trans-Harbour),network,shared_station_complex,19.186483,72.975766,Thane,Thane,operational,1,2,2,2026-12-02,
+MTI026,Diva Junction,Diva Junction (CR Main / Vasai - Diva - Panvel),network,shared_station_complex,19.188756,73.041417,Thane,Thane,operational,1,2,2,2026-12-02,
+MTI027,Kopar,Kopar (CR Main / Vasai - Diva - Panvel),network,shared_station_complex,19.212423,73.078865,Kalyan-Dombivli,Thane,operational,1,2,2,2026-12-02,
+MTI028,Vasai Road,Vasai Road (WR / Vasai - Diva - Panvel),network,shared_station_complex,19.382668,72.832025,Vasai-Virar,Palghar,operational,1,2,2,2026-12-02,
+MTI029,Kalyan Junction,Kalyan Junction (CR Main / Metro Line 5),mode,multimodal_precinct,19.235822,73.130810,Kalyan-Dombivli,Thane,under_construction,1,1,2,2026-12-02,
+MTI030,Vashi,Vashi (CR Harbour / Trans-Harbour),network,shared_station_complex,19.063291,72.998762,Navi Mumbai,Thane,operational,1,2,2,2026-12-02,
+MTI031,Sanpada,Sanpada (CR Harbour / Trans-Harbour),network,shared_station_complex,19.065986,73.009533,Navi Mumbai,Thane,operational,1,2,2,2026-12-02,
+MTI032,Juinagar,Juinagar (CR Harbour / Trans-Harbour),network,shared_station_complex,19.055865,73.018249,Navi Mumbai,Thane,operational,1,2,2,2026-12-02,
+MTI033,Kharghar,Kharghar (CR Harbour / Trans-Harbour),network,shared_station_complex,19.025841,73.059300,Panvel,Raigad,operational,1,2,2,2026-12-02,
+MTI034,Mansarovar,Mansarovar (CR Harbour / Trans-Harbour),network,shared_station_complex,19.016317,73.080883,Panvel,Raigad,operational,1,2,2,2026-12-02,
+MTI035,Khandeshwar,Khandeshwar (CR Harbour / Trans-Harbour),network,shared_station_complex,19.007756,73.095087,Panvel,Raigad,operational,1,2,2,2026-12-02,
+MTI036,Nerul,Nerul (CR Harbour / Trans-Harbour / Port Line),network,shared_station_complex,19.033580,73.018158,Navi Mumbai,Thane,operational,1,3,3,2026-12-02,
+MTI037,Seawoods-Darave-Karave,Seawoods-Darave-Karave (CR Harbour / Trans-Harbour / Port Line),network,shared_station_complex,19.021819,73.019159,Navi Mumbai,Thane,operational,1,3,3,2026-12-02,
+MTI038,CBD Belapur,CBD Belapur (CR Harbour / Trans-Harbour / Port Line / Navi Mumbai Metro Line 1),both,multimodal_precinct,19.019008,73.039130,Navi Mumbai,Thane,operational,2,4,4,2026-12-02,
+MTI039,Panvel,Panvel (CR Harbour / Trans-Harbour / Vasai - Diva - Panvel),network,shared_station_complex,18.989424,73.122695,Panvel,Raigad,operational,1,3,3,2026-12-02,
+MTI040,D.N. Nagar - Andheri West,D.N. Nagar / Andheri West (Metro Line 1 / Line 2A / Line 2B),network,fob_connected_pair,19.128060,72.830280,Mumbai,Mumbai Suburban,partial_operational,1,2,3,2026-12-02,Operational FOB interchange between Blue Line (L1) and Yellow Line (L2A).
+MTI041,WEH - Gundavali,Western Express Highway / Gundavali (Metro Line 1 / Line 7),network,fob_connected_pair,19.115020,72.855170,Mumbai,Mumbai Suburban,operational,1,2,2,2026-12-02,Operational FOB interchange linking Blue Line (L1) and Red Line (L7).
+MTI042,Marol Naka,Marol Naka (Metro Line 1 / Metro Line 3),network,underground_surface_hub,19.108190,72.879540,Mumbai,Mumbai Suburban,operational,1,2,2,2026-12-02,Operational elevated-to-underground interchange between Line 1 and Line 3.
+MTI043,Dahisar East,Dahisar East (Metro Line 2A / Line 7 / Line 9),network,shared_station_complex,19.251100,72.867000,Mumbai,Mumbai Suburban,operational,1,3,3,2026-12-02,Major northern Mumbai metro hub linking Yellow Line (2A) and Red Line (7/9).
+MTI044,BKC,Bandra Kurla Complex (Metro Line 3 / Line 2B),network,multimodal_precinct,19.060600,72.854700,Mumbai,Mumbai Suburban,under_construction,1,1,2,2026-12-02,Line 3 leg operational; Line 2B interchange under construction (intercity HSR deferred from urban transit v1.0.0).
+MTI045,Aarey JVLR,Aarey JVLR (Metro Line 3 / Metro Line 6),network,multimodal_precinct,19.130400,72.884300,Mumbai,Mumbai Suburban,under_construction,1,1,2,2026-12-02,Line 3 northern terminus operational; Line 6 east-west interchange under construction.
+MTI046,JVLR Junction - Jogeshwari East,JVLR Junction / Jogeshwari East (Metro Line 7 / Metro Line 6),network,multimodal_precinct,19.140000,72.855000,Mumbai,Mumbai Suburban,under_construction,1,1,2,2026-12-02,Line 7 operational on WEH; Line 6 east-west interchange under construction (~3 km west of Aarey JVLR Line 3).
+MTI047,CSMIA Terminal 2,CSMIA Terminal 2 (Metro Line 3 / Metro Line 7A),network,underground_surface_hub,19.097400,72.871900,Mumbai,Mumbai Suburban,under_construction,1,1,2,2026-12-02,Line 3 operational; Line 7A airport link under construction.
+MTI048,Kapurbawdi,Kapurbawdi (Metro Line 4 / Metro Line 5),network,shared_station_complex,19.220000,72.975000,Thane,Thane,under_construction,0,0,2,2026-12-02,Thane metro-to-metro interchange hub under construction / trial runs.

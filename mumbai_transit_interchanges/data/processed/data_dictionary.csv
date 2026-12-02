@@ -1,0 +1,51 @@
+table_name,field_name,data_type,description
+networks.csv,network_id,string,"Primary key identifying a distinct transit network or metro line (e.g. NET_WR_SUB, NET_MM_L3)."
+networks.csv,network_name,string,Human-readable name of the transit network or corridor.
+networks.csv,mode,enum,"Transport mode: suburban_rail, metro, monorail, bus, ferry."
+networks.csv,operator,string,"Operating agency (e.g. Western Railway, Central Railway, MMMOCL, MMRCL, Maha Metro)."
+networks.csv,authority,string,"Owning or statutory planning authority (e.g. Indian Railways, MMRDA, MMRCL, CIDCO, NHSRCL)."
+networks.csv,line_or_corridor,string,Official route or corridor span.
+networks.csv,network_status,enum,"Operational state as of release date: operational, partial_operational, temporarily_suspended, under_construction, planned."
+networks.csv,effective_from,date_or_empty,ISO opening date (YYYY-MM-DD or YYYY-MM) when officially documented; empty otherwise.
+networks.csv,effective_to,date_or_empty,ISO suspension or decommission date when applicable; empty while active.
+networks.csv,official_url,url,Primary authoritative reference URL for the network.
+networks.csv,notes,string,Concise provenance or operational context.
+interchanges.csv,interchange_id,string,"Primary key for a physical interchange hub (MTI001, MTI002, ...)."
+interchanges.csv,canonical_name,string,Canonical short hub name.
+interchanges.csv,display_name,string,Descriptive hub name listing key connected systems.
+interchanges.csv,interchange_class,enum,"Computed hub classification across all tracked legs (operational, suspended, and under construction): mode (cross-mode only), network (cross-network within 1 mode), or both."
+interchanges.csv,location_type,enum,"Physical layout: shared_station_complex, fob_connected_pair, underground_surface_hub, multimodal_precinct."
+interchanges.csv,latitude,float,WGS84 latitude of the physical hub anchor.
+interchanges.csv,longitude,float,WGS84 longitude of the physical hub anchor.
+interchanges.csv,municipality,string,Municipal corporation or city within MMR.
+interchanges.csv,district,string,Maharashtra administrative district.
+interchanges.csv,hub_status,enum,Aggregate interchange-transfer capability rolled up from station-level interchange_connections.status (which may differ from line-level networks.network_status for partial_operational lines such as Metro L2B/L9): operational = all tracked legs operational; partial_operational = >=2 operational networks OR >=1 operational leg alongside a temporarily_suspended leg; temporarily_suspended = 0 operational legs with a suspended leg; under_construction = <2 operational networks with no suspended leg and >=1 under_construction leg; planned = all planned.
+interchanges.csv,operational_modes_count,integer,Count of distinct modes with status=operational at this hub (currently operational legs only).
+interchanges.csv,operational_networks_count,integer,Count of distinct network_ids with status=operational at this hub (currently operational legs only).
+interchanges.csv,total_connections_count,integer,"Total tracked connection rows at this hub across all statuses (operational, temporarily_suspended, under_construction, planned)."
+interchanges.csv,last_verified_date,date,ISO verification date (YYYY-MM-DD).
+interchanges.csv,notes,string,Hub-level notes.
+interchange_connections.csv,connection_id,string,"Primary key for a hub-to-network participation row (MTC0001, ...)."
+interchange_connections.csv,interchange_id,string,Foreign key to interchanges.interchange_id.
+interchange_connections.csv,network_id,string,Foreign key to networks.network_id.
+interchange_connections.csv,mode,enum,Transport mode matching networks.mode.
+interchange_connections.csv,station_or_node_name,string,Station or node name on that specific network.
+interchange_connections.csv,external_station_id,string_or_empty,Foreign key to Mumbai Atlas Dataset #001 station_id (MSR001-MSR133) for suburban_rail rows; empty otherwise.
+interchange_connections.csv,external_station_code,string_or_empty,Official Indian Railways station code when mode=suburban_rail; empty otherwise.
+interchange_connections.csv,connection_role,enum,"Role of the node: rail_station, metro_station, monorail_station, bus_terminal, ferry_jetty."
+interchange_connections.csv,transfer_infrastructure,enum,"Documented transfer facility: same_concourse, shared_platform_complex, dedicated_fob, pedestrian_skywalk, underground_subway, street_level_mmi."
+interchange_connections.csv,paid_area_transfer,enum,"Whether transfer remains inside a single paid fare zone: true, false, or unknown."
+interchange_connections.csv,status,enum,"Connection status: operational, temporarily_suspended, under_construction, planned."
+interchange_connections.csv,effective_from,date_or_empty,ISO opening date (YYYY-MM-DD or YYYY-MM) when officially documented.
+interchange_connections.csv,effective_to,date_or_empty,ISO suspension/end date when applicable (e.g. 2025-09-20 for Mumbai Monorail).
+interchange_connections.csv,source_authority,string,"Connection-level authoritative body or joint owner/operator of record backing this specific connection (may intentionally be finer-grained than the single network-level authority string in networks.csv, e.g. MMRDA / MMMOCL or CIDCO / Maha Metro)."
+interchange_connections.csv,source_document,string,Official document or dataset title.
+interchange_connections.csv,source_url,url,Reference URL for provenance.
+interchange_connections.csv,source_page_or_section,string,"Specific section, station key, or page reference."
+interchange_connections.csv,evidence_grade,enum,"A_official_operational, B_official_dpr_or_tender, or C_schedule_derived."
+interchange_connections.csv,last_verified_date,date,ISO verification date (YYYY-MM-DD).
+interchange_connections.csv,notes,string,Connection-level provenance or operational notes.
+excluded_proximity_candidates.csv,candidate_pair,string,Borderline station pair or intra-network junction evaluated and excluded.
+excluded_proximity_candidates.csv,exclusion_reason,enum,"Reason code: street_proximity_only, unverified_official_interchange, intra_network_branch_junction, non_regular_corridor_service, out_of_scope_intercity_mode."
+excluded_proximity_candidates.csv,details,string,Audit explanation for exclusion.
+excluded_proximity_candidates.csv,last_verified_date,date,ISO verification date (YYYY-MM-DD).
