@@ -12,7 +12,9 @@ Mumbai Atlas is a project under **Urbionic**, created and maintained by **Naijil
 pip install mumbai-atlas
 ```
 
-> **Note for `v0.1.0`:** This initial release ships the lightweight library and API foundation. It automatically discovers datasets from a local clone of [`mumbai-data-atlas`](https://github.com/naijilnj/mumbai-data-atlas) or via the `MUMBAI_ATLAS_DATA_DIR` environment variable (or `MumbaiAtlas(data_root=...)`). A standalone versioned data backend with local caching is planned for `v0.2.0`.
+Starting in **`v0.2.0`**, `mumbai-atlas` ships with an explicitly versioned, SHA-256-verified dataset bundle (`~447 KB` compressed) covering Datasets `#001`, `#002A`, and `#002B`. It works **out of the box and completely offline** after `pip install mumbai-atlas` without cloning the repository or setting environment variables. On first use, the bundle is verified and extracted once into your local user cache (`MUMBAI_ATLAS_CACHE_DIR` or OS cache directory).
+
+Local repository checkouts and `MUMBAI_ATLAS_DATA_DIR` overrides remain fully supported (`MumbaiAtlas(data_root=...)` or `MumbaiAtlas(source="local" | "bundle" | "auto")`).
 
 ---
 
@@ -21,6 +23,7 @@ pip install mumbai-atlas
 ```python
 from mumbai_atlas import MumbaiAtlas
 
+# Works out of the box after `pip install mumbai-atlas`
 atlas = MumbaiAtlas()
 
 # Master Mumbai Suburban Railway Stations (Dataset #001 - 133 stations across 6 corridors)
@@ -41,19 +44,48 @@ central = atlas.railway("central")
 central.trains(corridor="Harbour")
 central.stations(interchange_only=True)
 central.schedule("98901")                     # Panvel <-> Goregaon through-service via Vadala Road
+
+# Headways, Direct Trains, Multimodal Routing & GTFS Export (v0.2.0)
+atlas.headways("Bandra", start_time="08:00", end_time="10:00")
+atlas.direct_trains("CCG", "BVI", after="08:00")
+atlas.route("CCG", "CSMT", departure_time="09:00")  # Cross-railway via Dadar WR <-> CR bridge
+atlas.export_gtfs("./mumbai_gtfs.zip", as_zip=True)
+```
+
+---
+
+## Data Resolution & Reproducibility
+
+When `MumbaiAtlas(source="auto")` initializes, it resolves datasets in this deterministic order:
+
+1. Explicit `data_root=...` argument (`atlas.data_source == "explicit_path"`)
+2. `MUMBAI_ATLAS_DATA_DIR` environment variable (`"env_data_dir"`)
+3. Local `mumbai-data-atlas` repository checkout (`"local_repo"`)
+4. Packaged versioned bundle verified via SHA-256 and cached locally (`"packaged_bundle"`)
+
+You can also force the packaged bundle explicitly:
+
+```python
+atlas = MumbaiAtlas(source="bundle")
+print(atlas.data_source)      # 'packaged_bundle'
+print(atlas.bundle_info()["bundle_version"])  # '0.2.0'
 ```
 
 ---
 
 ## Public API Overview
 
-- **`MumbaiAtlas(data_root=None)`**
+- **`MumbaiAtlas(data_root=None, *, cache_dir=None, source="auto")`**
   - `.stations(line=None)` - Master geospatial station table (`Dataset #001`, 133 stations across 6 MMR corridors)
   - `.station_lines(line=None)` - Corridor/branch-level station sequence mapping (213 entries)
   - `.trains(railway=None, direction=None, corridor=None, service_type=None, origin=None, destination=None)` - Western (`"western"` / `"wr"`), Central (`"central"` / `"cr"`), or unified (`None`)
   - `.stop_times(railway, train_id=None, train_number=None, station=None)` - Stop-level schedules with full PDF page provenance
   - `.railway(name)` - Returns a scoped `Railway` interface (`"western"` or `"central"`)
-  - `.datasets()` / `.railways()` - Lists registered datasets and railway operators
+  - `.departures(station, ...)` / `.headways(station, ...)` / `.hourly_frequency(station, ...)` - Unified WR/CR departure and headway analytics
+  - `.direct_trains(origin, destination, ...)` - Direct 0-transfer trains across WR and/or CR
+  - `.route(origin, destination, departure_time="08:00", max_transfers=1)` - Earliest-arrival 0/1-transfer routing across WR and CR (including shared hubs and Dadar `DDR <-> DR` bridge)
+  - `.export_gtfs(output_path, railways=None, as_zip=False)` - Standards-compliant GTFS Static export (`agency.txt`, `stops.txt`, `routes.txt`, `calendar.txt`, `trips.txt`, `stop_times.txt`, `feed_info.txt`)
+  - `.datasets()` / `.railways()` / `.bundle_info()` / `.data_source`
 
 - **`Railway` (`atlas.railway("western")` / `atlas.railway("central")`)**
   - `.trains(...)`, `.stations(interchange_only=False)`, `.stop_times(...)`, `.service_notes(...)`
@@ -62,11 +94,11 @@ central.schedule("98901")                     # Panvel <-> Goregaon through-serv
 
 ---
 
-## Supported Datasets (`v0.1.0`)
+## Supported Datasets (`v0.2.0` Bundle)
 
-- **Dataset `#001` (`mumbai_suburban/`):** Mumbai Suburban Railway Stations - 133 stations across 6 corridors (Western, Central, Harbour, Trans-Harbour, Nerul-Uran, Vasai-Diva-Panvel)
-- **Dataset `#002A` (`mumbai_suburban_timetable_wr/`):** Western Railway Suburban Train Timetable 2026 (`SWTT-78`, `v1.0.1`) - 1,302 trains, 20,751 stops, 37 stations, 1,648 verbatim notes
-- **Dataset `#002B` (`mumbai_suburban_timetable_cr/`):** Central Railway Suburban Train Timetable 2026 (`v1.0.0`) - 1,818 trains across Main, Harbour, Trans-Harbour & Port Lines, 32,094 stops, 97 stations, 596 verbatim notes
+- **Dataset `#001` (`v1.0.0`):** Mumbai Suburban Railway Stations - 133 stations across 6 corridors (Western, Central, Harbour, Trans-Harbour, Nerul-Uran, Vasai-Diva-Panvel)
+- **Dataset `#002A` (`v1.0.1`):** Western Railway Suburban Train Timetable 2026 (`SWTT-78`) - 1,302 trains, 20,751 stops, 37 stations, 1,648 verbatim notes
+- **Dataset `#002B` (`v1.0.0`):** Central Railway Suburban Train Timetable 2026 - 1,818 trains across Main, Harbour, Trans-Harbour & Port Lines, 32,094 stops, 97 stations, 596 verbatim notes
 
 All timetable datasets follow strict archival non-imputation rules (zero fabricated arrival/halt times, zero inferred Fast/Slow or Daily labels, and 100% stop-level PDF document and page provenance).
 

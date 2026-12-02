@@ -1,4 +1,4 @@
-"""Quick-start demonstration of the Mumbai Atlas Python library (v0.1.0)."""
+"""Quick-start demonstration of the Mumbai Atlas Python library (v0.2.0)."""
 
 from __future__ import annotations
 
@@ -6,9 +6,12 @@ from mumbai_atlas import MumbaiAtlas
 
 
 def main() -> None:
+    # Auto-detects local repo / MUMBAI_ATLAS_DATA_DIR, or extracts the versioned
+    # packaged data bundle into the local cache when installed standalone via pip.
     atlas = MumbaiAtlas()
+    print(f"Active data source: {atlas.data_source} ({atlas.data_root})")
 
-    print("=== Registered Datasets ===")
+    print("\n=== Registered Datasets ===")
     print(atlas.datasets()[["key", "dataset_id", "available"]].to_string(index=False))
 
     stations = atlas.stations()
@@ -33,8 +36,8 @@ def main() -> None:
 
     central = atlas.railway("central")
     sched_98901 = central.schedule("98901")
-    print("\nSchedule for Central Railway Through-Train 98901 (Panvel -> Vadala Road -> Goregaon, first 5 & VDLR):")
     vdlr = sched_98901[sched_98901["station_code"] == "VDLR"]
+    print("\nCentral Railway Through-Train 98901 reversal at Vadala Road:")
     print(
         vdlr[["stop_sequence", "station_code", "station_name", "arrival_time", "departure_time", "halt_minutes"]].to_string(
             index=False

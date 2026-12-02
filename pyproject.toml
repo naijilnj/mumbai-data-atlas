@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mumbai-atlas"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python library for the Mumbai Data Atlas - open, validated geospatial and suburban railway timetable datasets for the Mumbai Metropolitan Region (a project under Urbionic)."
 readme = "PYPI_README.md"
 license = "MIT"
@@ -47,6 +47,9 @@ Repository = "https://github.com/naijilnj/mumbai-data-atlas"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"mumbai_atlas._data" = ["*.json", "*.zip"]
 
 [tool.pytest.ini_options]
 addopts = ["--import-mode=importlib"]

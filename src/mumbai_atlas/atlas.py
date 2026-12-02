@@ -2,20 +2,37 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 import pandas as pd
 
+from .analytics import (
+    compute_headways,
+    compute_hourly_frequency,
+    find_direct_trains,
+    get_departures,
+)
 from .exceptions import UnknownRailwayError
-from .loaders import DataLoader, resolve_data_root
+from .gtfs import export_gtfs_feed
+from .loaders import DataLoader, DataSourceMode, resolve_data_location
 from .railway import Railway
 from .registry import DatasetRegistry
+from .routing import plan_route
+
+LIBRARY_VERSION = "0.2.0"
 
 
 class MumbaiAtlas:
     """Unified Python entry point to validated Mumbai Data Atlas datasets.
 
     Mumbai Atlas is an open urban-data project under **Urbionic**.
+
+    By default (`source="auto"`), `MumbaiAtlas()` checks an explicit `data_root`,
+    then `MUMBAI_ATLAS_DATA_DIR`, then a local repository checkout, and otherwise
+    automatically verifies and extracts the packaged versioned data bundle into
+    a local cache directory so `pip install mumbai-atlas` works out of the box
+    with zero network access required.
 
     Examples
     --------
@@ -32,9 +49,19 @@ class MumbaiAtlas:
         self,
         data_root: str | Path | None = None,
         *,
+        cache_dir: str | Path | None = None,
+        source: DataSourceMode = "auto",
         registry: DatasetRegistry | None = None,
     ) -> None:
-        self._data_root = resolve_data_root(data_root)
+        resolved_root, resolved_source, bundle_manifest = resolve_data_location(
+            data_root=data_root,
+            cache_dir=cache_dir,
+            source=source,
+            library_version=LIBRARY_VERSION,
+        )
+        self._data_root = resolved_root
+        self._data_source = resolved_source
+        self._bundle_manifest = bundle_manifest
         self._registry = registry or DatasetRegistry()
         self._loader = DataLoader(self._data_root)
         self._railway_cache: dict[str, Railway] = {}
@@ -45,9 +72,20 @@ class MumbaiAtlas:
         return self._data_root
 
     @property
+    def data_source(self) -> str:
+        """Active data source ('explicit_path', 'env_data_dir', 'local_repo', or 'packaged_bundle')."""
+        return self._data_source
+
+    @property
     def registry(self) -> DatasetRegistry:
         """Active dataset/railway registry (extensible for future Atlas modules)."""
         return self._registry
+
+    def bundle_info(self) -> dict[str, Any] | None:
+        """Return a defensive copy of the active bundle manifest when using a packaged bundle."""
+        if self._bundle_manifest is None:
+            return None
+        return json.loads(json.dumps(self._bundle_manifest))
 
     def railways(self) -> tuple[str, ...]:
         """Return the canonical keys of all supported railway timetable modules."""
@@ -168,5 +206,127 @@ class MumbaiAtlas:
             station=station,
         )
 
+    def departures(
+        self,
+        station: str,
+        *,
+        railway: str | None = None,
+        direction: str | None = None,
+        start_time: str | None = None,
+        end_time: str | None = None,
+    ) -> pd.DataFrame:
+        """Return chronological scheduled departures at `station` across WR and/or CR."""
+        return get_departures(
+            self,
+            station,
+            railway=railway,
+            direction=direction,
+            start_time=start_time,
+            end_time=end_time,
+        )
+
+    def headways(
+        self,
+        station: str,
+        *,
+        railway: str | None = None,
+        direction: str | None = None,
+        start_time: str | None = None,
+        end_time: str | None = None,
+    ) -> pd.DataFrame:
+        """Compute scheduled headway statistics (mean, median, min, max minutes) at `station`."""
+        return compute_headways(
+            self,
+            station,
+            railway=railway,
+            direction=direction,
+            start_time=start_time,
+            end_time=end_time,
+        )
+
+    def hourly_frequency(
+        self,
+        station: str,
+        *,
+        railway: str | None = None,
+        direction: str | None = None,
+    ) -> pd.DataFrame:
+        """Return scheduled departure counts per hour (0..23) at `station`."""
+        return compute_hourly_frequency(
+            self,
+            station,
+            railway=railway,
+            direction=direction,
+        )
+
+    def direct_trains(
+        self,
+        origin: str,
+        destination: str,
+        *,
+        railway: str | None = None,
+        after: str | None = None,
+        before: str | None = None,
+    ) -> pd.DataFrame:
+        """Find all direct (0-transfer) trains calling at `origin` before `destination`."""
+        return find_direct_trains(
+            self,
+            origin,
+            destination,
+            railway=railway,
+            after=after,
+            before=before,
+        )
+
+    def route(
+        self,
+        origin: str,
+        destination: str,
+        *,
+        departure_time: str = "08:00",
+        max_transfers: int = 1,
+        min_transfer_minutes: int = 5,
+        max_transfer_minutes: int = 45,
+        max_results: int = 5,
+    ) -> list[dict[str, Any]]:
+        """Plan earliest-arrival 0-transfer or 1-transfer itineraries across WR and CR.
+
+        Supports transfers at shared physical hubs (Bandra, Andheri, Goregaon, Vadala Road,
+        Kurla, Thane, Nerul, Kalyan, etc.) and the Dadar Western <-> Dadar Central
+        pedestrian interchange bridge (`DDR` <-> `DR`).
+        """
+        return plan_route(
+            self,
+            origin,
+            destination,
+            departure_time=departure_time,
+            max_transfers=max_transfers,
+            min_transfer_minutes=min_transfer_minutes,
+            max_transfer_minutes=max_transfer_minutes,
+            max_results=max_results,
+        )
+
+    def export_gtfs(
+        self,
+        output_path: str | Path,
+        *,
+        railways: Sequence[str] | None = None,
+        as_zip: bool = False,
+        feed_start_date: str = "20260501",
+        feed_end_date: str = "20270430",
+    ) -> Path:
+        """Export Western Railway, Central Railway, or unified MMR suburban timetables to GTFS Static."""
+        return export_gtfs_feed(
+            self,
+            output_path,
+            railways=railways,
+            as_zip=as_zip,
+            feed_start_date=feed_start_date,
+            feed_end_date=feed_end_date,
+        )
+
     def __repr__(self) -> str:
-        return f"MumbaiAtlas(data_root={str(self._data_root)!r}, railways={self.railways()!r})"
+        return (
+            f"MumbaiAtlas(data_source={self._data_source!r}, "
+            f"data_root={str(self._data_root)!r}, railways={self.railways()!r})"
+        )

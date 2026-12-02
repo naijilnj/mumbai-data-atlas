@@ -16,7 +16,11 @@ class UnknownDatasetError(MumbaiAtlasError, ValueError):
 
 
 class DatasetNotFoundError(MumbaiAtlasError, FileNotFoundError):
-    """Raised when a required local dataset file cannot be found on disk."""
+    """Raised when a required local dataset file or bundle cannot be found."""
+
+
+class IncompatibleBundleError(MumbaiAtlasError, ValueError):
+    """Raised when a dataset bundle is incompatible with the library version or fails SHA-256 verification."""
 
 
 class TrainNotFoundError(MumbaiAtlasError, LookupError):

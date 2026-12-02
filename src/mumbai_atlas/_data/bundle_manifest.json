@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "bundle_version": "0.2.0",
+  "min_library_version": "0.2.0",
+  "max_library_version_exclusive": "0.3.0",
+  "archive_filename": "mumbai_atlas_bundle_v0.2.0.zip",
+  "archive_bytes": 457462,
+  "archive_sha256": "1ccf765aef715b62a0eeade35fcbc9f8efc86be60b28470504bcd9d68ccab306",
+  "uncompressed_bytes": 9130920,
+  "file_count": 16,
+  "datasets": {
+    "stations": {
+      "dataset_id": "Urbionic Dataset #001",
+      "version": "1.0.0"
+    },
+    "wr_timetable": {
+      "dataset_id": "Urbionic Dataset #002A",
+      "version": "1.0.1"
+    },
+    "cr_timetable": {
+      "dataset_id": "Urbionic Dataset #002B",
+      "version": "1.0.0"
+    }
+  },
+  "files": [
+    {
+      "dataset_key": "stations",
+      "path": "mumbai_suburban/data/processed/mumbai_suburban_stations.csv",
+      "bytes": 35283,
+      "sha256": "7b6687c89cc7fac0cf0af625eb6a69e905f52e4495b84bf94781210235b2574e"
+    },
+    {
+      "dataset_key": "stations",
+      "path": "mumbai_suburban/data/processed/mumbai_suburban_station_lines.csv",
+      "bytes": 20865,
+      "sha256": "831adba1fdcebc3ef399933ca8bdac7623d73dac26fb192614ee60b725f9992d"
+    },
+    {
+      "dataset_key": "wr_timetable",
+      "path": "mumbai_suburban_timetable_wr/data/processed/trains.csv",
+      "bytes": 224833,
+      "sha256": "7c378a7fe33858608d9fedbc8ce877055f56ee46bc31aa6114cd725780fab38b"
+    },
+    {
+      "dataset_key": "wr_timetable",
+      "path": "mumbai_suburban_timetable_wr/data/processed/stop_times.csv",
+      "bytes": 3060685,
+      "sha256": "85384f5749e510bb11d1fdc3f068b1479cd768c8269957f031e242e4f3896013"
+    },
+    {
+      "dataset_key": "wr_timetable",
+      "path": "mumbai_suburban_timetable_wr/data/processed/stations.csv",
+      "bytes": 3153,
+      "sha256": "23b51ef2ef036e489d077ea378747519ab50046c689bf0ed2134aea2ba76b94e"
+    },
+    {
+      "dataset_key": "wr_timetable",
+      "path": "mumbai_suburban_timetable_wr/data/processed/service_notes.csv",
+      "bytes": 173681,
+      "sha256": "a7cce4c7342fdc8873d16e23023e499a06ffe65c1838d2b6717af0b21fc7c1a4"
+    },
+    {
+      "dataset_key": "wr_timetable",
+      "path": "mumbai_suburban_timetable_wr/data/processed/data_dictionary.csv",
+      "bytes": 7851,
+      "sha256": "abe6a445a7793e48669eb8f7e8e4a18137412a9b7f4e2089da6216c8587eee42"
+    },
+    {
+      "dataset_key": "wr_timetable",
+      "path": "mumbai_suburban_timetable_wr/data/processed/dataset_metadata.json",
+      "bytes": 1939,
+      "sha256": "99bac0b7817682e305cd1ef530dd436c79d3c8f5321610b93d09f88e4a631a00"
+    },
+    {
+      "dataset_key": "wr_timetable",
+      "path": "mumbai_suburban_timetable_wr/data/validation/validation_report.json",
+      "bytes": 4277,
+      "sha256": "1bb3ede7a31d5d9928c578c351ee5c6acc2d628183c2ab9fa1a8d4be3d7698cd"
+    },
+    {
+      "dataset_key": "cr_timetable",
+      "path": "mumbai_suburban_timetable_cr/data/processed/trains.csv",
+      "bytes": 402100,
+      "sha256": "a9fe4855b5436641cf69e953a71875e8d12b0a99383b5fe5ebb492942189dd8d"
+    },
+    {
+      "dataset_key": "cr_timetable",
+      "path": "mumbai_suburban_timetable_cr/data/processed/stop_times.csv",
+      "bytes": 5082368,
+      "sha256": "d8037985b2256cec96f6aaac0978ae3b602784ea4c78709908afb2860083e7b2"
+    },
+    {
+      "dataset_key": "cr_timetable",
+      "path": "mumbai_suburban_timetable_cr/data/processed/stations.csv",
+      "bytes": 11479,
+      "sha256": "c08b3830b3681f8c76a122b2e7768544305018051998f8770108f301bb0dc82d"
+    },
+    {
+      "dataset_key": "cr_timetable",
+      "path": "mumbai_suburban_timetable_cr/data/processed/service_notes.csv",
+      "bytes": 87652,
+      "sha256": "90839406283e07db840e73cd83e4cd37d1c5a36bdfa576d0f10c0a126aa6c9b9"
+    },
+    {
+      "dataset_key": "cr_timetable",
+      "path": "mumbai_suburban_timetable_cr/data/processed/data_dictionary.csv",
+      "bytes": 9672,
+      "sha256": "9d07a81158927e20ba9340c7c4fe275b46f6dee18dd96fd8166abbbcf9b5e4a1"
+    },
+    {
+      "dataset_key": "cr_timetable",
+      "path": "mumbai_suburban_timetable_cr/data/processed/dataset_metadata.json",
+      "bytes": 2502,
+      "sha256": "0df79c34552c4896822a4ad6a28ee8ace2e0a3683e549e5c62cc74fd97fd7615"
+    },
+    {
+      "dataset_key": "cr_timetable",
+      "path": "mumbai_suburban_timetable_cr/data/validation/validation_report.json",
+      "bytes": 2580,
+      "sha256": "813d6077474cc2521f028302a0794e8cd3b2066168320a2046fd6febe8f5a2d3"
+    }
+  ]
+}

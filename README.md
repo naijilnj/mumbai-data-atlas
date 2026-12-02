@@ -6,9 +6,15 @@ Open, validated geospatial and urban mobility datasets, reproducible pipelines, 
 
 ---
 
-## Python Library (`mumbai_atlas` `v0.1.0`)
+## Python Library (`mumbai_atlas` `v0.2.0`)
 
-Install locally in editable mode from this repository:
+Install from PyPI (works out of the box and offline with a versioned, SHA-256-verified dataset bundle cached locally):
+
+```bash
+pip install mumbai-atlas
+```
+
+Or install locally in editable mode from this repository:
 
 ```bash
 pip install -e .
@@ -39,6 +45,12 @@ central = atlas.railway("central")
 central.trains(corridor="Harbour")
 central.stations(interchange_only=True)
 central.schedule("98901")                     # Panvel <-> Goregaon through-service via Vadala Road
+
+# Headways, Direct Trains, Cross-Railway Routing & GTFS Export (v0.2.0)
+atlas.headways("Bandra", start_time="08:00", end_time="10:00")
+atlas.direct_trains("CCG", "BVI", after="08:00")
+atlas.route("CCG", "CSMT", departure_time="09:00")  # Cross-railway via Dadar WR <-> CR bridge
+atlas.export_gtfs("./mumbai_gtfs.zip", as_zip=True)
 ```
 
 Run the included example script:
